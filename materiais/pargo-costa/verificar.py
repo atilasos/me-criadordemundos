@@ -45,6 +45,7 @@ def descodificar(data,y):
 
 
 def ler_mapa(db,m):
+    R = m.v.shape[0]//2
     bits=Counter()
     for x in range(-R,R,16):
         for z in range(-R,R,16):

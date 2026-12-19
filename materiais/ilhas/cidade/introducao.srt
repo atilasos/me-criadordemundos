@@ -1,0 +1,31 @@
+1
+00:00:02,240 --> 00:00:05,340
+Hoje és tu quem organiza o piquenique da cidade.
+
+2
+00:00:05,440 --> 00:00:09,020
+Tens dez euros para comprar fruta, pão e sumo.
+
+3
+00:00:09,200 --> 00:00:10,700
+Quanto dinheiro vai sobrar?
+
+4
+00:00:10,960 --> 00:00:13,120
+Guarda as contas, atravessa a praça
+
+5
+00:00:13,120 --> 00:00:14,940
+e encontra os dois jardins.
+
+6
+00:00:15,120 --> 00:00:16,400
+Têm a mesma área,
+
+7
+00:00:16,400 --> 00:00:19,420
+mas será que precisam da mesma quantidade de vedação?
+
+8
+00:00:19,680 --> 00:00:22,700
+Convence a equipa com uma planta desenhada por ti.
