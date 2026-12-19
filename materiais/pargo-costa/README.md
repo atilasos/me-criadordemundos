@@ -1,4 +1,4 @@
-# Ponta do Pargo · Da arriba ao Atlântico
+# Ponta do Pargo 2.2 · A luz na noite
 
 **4.º ano · 50 minutos · A pares · Matemática, Estudo do Meio e Português**
 
@@ -24,7 +24,7 @@ O teaser mostra o início de uma construção e dois breves momentos de luz, de 
 
 ## Onde encontrar a versão noturna
 
-No Mac mini, procurar **Ponta do Pargo 2.2 | A luz na noite** entre os mundos já importados. A pasta da versão 2.2 no Mac contém o mundo, o caderno, o guia com mapa, a ficha de vigia e uma simulação autónoma para projetar. As versões anteriores conservam o título «Da arriba ao Atlântico» ou «Ensaio Farol 7Q5».
+[Descarregue o Farol e consulte os restantes mundos](../../README.md#escolha-um-mundo). O ZIP da coleção reúne o caderno, o guia com mapa, a ficha de vigia e a simulação para projetar. Para usar a simulação sem Internet, extraia a pasta completa e abra `Vigia/Vigia.html`.
 
 ## Antes da aula
 

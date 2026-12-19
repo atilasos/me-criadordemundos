@@ -7,3 +7,4 @@ __pycache__/
 *.tmp
 /entregas/*.zip
 /entregas/rodagem/
+/entregas/publicacao/

@@ -2,16 +2,9 @@
 
 **Versão 1.0.0 · 19 de dezembro de 2026 · [Guia da aula](Guiao.md)**
 
-## Onde ficou o exemplo
+## Identificar o exemplo
 
-No Minecraft Education do Mac mini, o mundo local chama-se **Ensaio Farol 7Q5**. Para o explorar, abrir a cópia já criada. A construção não precisa de ser repetida. Se o diálogo nativo «Guardar» ainda estiver aberto, fechar com «Cancelar» antes de voltar ao jogo.
-
-Os originais do ensaio ficaram no Mac mini. O projeto de autoria no Ubuntu contém o pacote, o código, os guiões e os PDF.
-
-- Cópia do mundo em Descargas
-- Pacote importado
-- Vista aérea · Diálogo da Lia · Introdução
-
+O ensaio local «Ensaio Farol 7Q5» serviu para verificar o pacote de comportamento no Mac mini. O repositório inclui o pacote, o código, os guiões e os PDF deste protótipo. Para a visita com o mar e a arriba, use a [versão 2.2 da Ponta do Pargo](../pargo-costa/README.md).
 
 ## O que foi observado
 

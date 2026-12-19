@@ -26,9 +26,9 @@ O modelo assume turnos iguais, caudal constante e a mesma necessidade em cada fi
 | Eva · convés | [A Madeira dos Descobrimentos](viagem/viagem.mcworld) | [Duas ilhas, várias histórias](viagem/introducao.mp4) | [43 s](viagem/teaser.mp4) | [PDF](viagem/guia.pdf) | [p. 4](Cartoes.pdf#page=4) |
 | Inês · mesa central | [A casa das oficinas](oficinas/oficinas.mcworld) | [O meu plano de trabalho](oficinas/introducao.mp4) | [43 s](oficinas/teaser.mp4) | [PDF](oficinas/guia.pdf) | [p. 5](Cartoes.pdf#page=5) |
 
-**No Mac mini**, os cinco mundos já estão na biblioteca do Minecraft Education. A pasta `Madeira-Cinco-Mundos` em Descargas contém a galeria `Comecar.html`, os vídeos, os PDF e os originais para importar noutro equipamento. Abrir o filme na galeria antes de iniciar a atividade. O botão **Começar** apresenta um título curto dentro do jogo. O MP4 é independente e pode ser projetado enquanto o mundo carrega.
+**Para jogar**, escolha um [mundo na página da coleção](../../README.md#escolha-um-mundo). No Minecraft Education, use **Jogar → Importar** e selecione o ficheiro `.mcworld`. O pacote de comportamento e as cinco personagens já vão dentro de cada mundo. O botão **Começar** apresenta um título curto. Os filmes podem ser projetados à parte enquanto o mundo carrega.
 
-**Noutro computador**, extraia o ZIP inteiro, mantenha os ficheiros juntos e abra `Comecar.html` num navegador. Para jogar, abra o ficheiro `.mcworld` com o Minecraft Education ou importe-o a partir da aplicação. O pacote de comportamento e os cinco guias já vão dentro de cada mundo. A galeria não consulta serviços externos. As referências nos PDF abrem fontes na Internet. Para usar esta pasta do repositório, guarde-a com as subpastas e abra `index.html` localmente.
+**Para ver a galeria sem Internet**, guarde esta pasta com as subpastas e abra `index.html` localmente. Na versão portátil criada por `galeria.py`, o ponto de entrada chama-se `Comecar.html`. O ZIP da coleção de seis mundos traz os códigos QR dos vídeos em vez de cópias dos filmes. As referências nos PDF abrem fontes na Internet.
 
 ## Com a turma ou em família
 
