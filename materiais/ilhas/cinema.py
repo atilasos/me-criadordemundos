@@ -106,6 +106,25 @@ def faces(v,cores,formas,agua):
     return saida[:n].copy()
 
 
+MAR_VERT="""#version 330
+uniform mat4 vp;
+out vec3 pos;
+void main(){
+    pos=vec3(float(gl_VertexID%2)*800.-400.,-.05,float(gl_VertexID/2)*800.-400.);
+    gl_Position=vp*vec4(pos,1.);
+}"""
+MAR_FRAG="""#version 330
+in vec3 pos;
+uniform vec3 olho;
+out vec4 final;
+void main(){
+    if(max(abs(pos.x),abs(pos.z))<159.99)discard;
+    float d=distance(pos,olho);
+    vec3 azul=vec3(.075,.35,.51);
+    final=vec4(mix(azul,vec3(.805,.896,.967),1.-exp(-.000017*d*d)),1.);
+}"""
+
+
 VERTEX="""#version 330
 uniform mat4 vp;
 in vec3 origem;
@@ -197,6 +216,8 @@ class Camara:
         ctx.enable(gl.DEPTH_TEST)
         self.alvo=ctx.simple_framebuffer((w,h),components=4,samples=4)
         self.frame=ctx.simple_framebuffer((w,h),components=4)
+        self.mar=ctx.program(vertex_shader=MAR_VERT,fragment_shader=MAR_FRAG)
+        self.plano=ctx.vertex_array(self.mar,[])
         self.shader=ctx.program(vertex_shader=VERTEX,fragment_shader=FRAGMENT)
         cores=np.array([list(bytes.fromhex(PALETA[b])) for b in BLOCOS],dtype='f')/255.
         formas=np.array([1 if b.endswith('_slab') else 2 if b.endswith('_fence') or b=='iron_bars'
@@ -211,7 +232,11 @@ class Camara:
 
     def imagem(self,olho,alvo,fov=46,tempo=0.):
         self.alvo.clear(.746,.867,.966,1.)
-        self.shader['vp'].write(matriz(np.array(olho),np.array(alvo),fov,self.w/self.h))
+        vp=matriz(np.array(olho),np.array(alvo),fov,self.w/self.h)
+        self.mar['vp'].write(vp)
+        self.mar['olho'].value=tuple(olho)
+        self.plano.render(gl.TRIANGLE_STRIP,vertices=4)
+        self.shader['vp'].write(vp)
         self.shader['olho'].value=tuple(olho)
         self.shader['segundos'].value=float(tempo)
         self.vao.render(gl.TRIANGLE_STRIP,vertices=4,instances=self.total)
@@ -220,5 +245,5 @@ class Camara:
         return Image.frombytes('RGB',(self.w,self.h),pixels,'raw','RGB',0,-1)
 
     def fechar(self):
-        for o in (self.vao,self.buf,self.shader,self.alvo,self.frame,self.ctx):
+        for o in (self.plano,self.mar,self.vao,self.buf,self.shader,self.alvo,self.frame,self.ctx):
             o.release()
