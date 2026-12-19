@@ -4,6 +4,8 @@
 
 Oficina de mundos educativos em português europeu para Minecraft Education. A pesquisa parte de exemplos publicados, documentação técnica, Sebenta e Aprendizagens Essenciais.
 
+**[Ver os seis teasers no YouTube](materiais/youtube/README.md)** · [Imprimir a folha A4 com códigos QR](materiais/youtube/Madeira-YouTube.pdf)
+
 ## Madeira · Cinco mundos para explorar
 
 [Teaser coletivo de 44 segundos](materiais/ilhas/Cinco-mundos.mp4) · [Galeria de vídeos](materiais/ilhas/index.html) · [Guião de utilização](materiais/ilhas/README.md) · [20 cartões para recortar](materiais/ilhas/Cartoes.pdf) · [Ensaio no Mac mini](materiais/ilhas/Validacao.md)
