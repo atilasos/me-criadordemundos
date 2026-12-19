@@ -1,38 +1,51 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# ME-criadordemundos
+# Madeira em blocos
 
-Oficina de mundos educativos em português europeu para Minecraft Education. A pesquisa parte de exemplos publicados, documentação técnica, Sebenta e Aprendizagens Essenciais.
+Seis mundos gratuitos para explorar a Madeira no **Minecraft Education**, em português europeu. As atividades foram pensadas para o 1.º ciclo, com propostas para o 4.º ano, a pares ou em família. Reserve 45 a 50 minutos por aventura.
 
-**[Ver os seis teasers no YouTube](materiais/youtube/README.md)** · [Imprimir a folha A4 com códigos QR](materiais/youtube/Madeira-YouTube.pdf)
+**[Descarregar os seis mundos e as fichas (ZIP)](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/Madeira-em-blocos.zip)** · [Folha A4 para descarregar os mundos por QR](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/Madeira-Mundos.pdf) · [Folha A4 para ver os vídeos por QR](materiais/youtube/Madeira-YouTube.pdf)
 
-## Madeira · Cinco mundos para explorar
+## Escolha um mundo
 
-[Teaser coletivo de 44 segundos](materiais/ilhas/Cinco-mundos.mp4) · [Galeria de vídeos](materiais/ilhas/index.html) · [Guião de utilização](materiais/ilhas/README.md) · [20 cartões para recortar](materiais/ilhas/Cartoes.pdf) · [Ensaio no Mac mini](materiais/ilhas/Validacao.md)
+| Descarregar para jogar | Desafio | Ver no YouTube | Guia em PDF |
+|---|---|---|---|
+| [Farol da Ponta do Pargo](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/Ponta-do-Pargo.mcworld) | Descobrir o ritmo da luz a partir do barco | [Ver · 45 s](https://youtu.be/ecHHdSjegZw) | [Guia](materiais/pargo-costa/Guia-de-visita.pdf) |
+| [O Funchal de outros tempos](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/O-Funchal-de-outros-tempos.mcworld) | Investigar as legendas trocadas da Sé e de São Lourenço | [Ver · 41 s](https://youtu.be/SrXzAiGXmQQ) | [Guia](materiais/ilhas/funchal/guia.pdf) |
+| [A viagem da água](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/A-viagem-da-agua.mcworld) | Seguir a levada e negociar a rega de três poios | [Ver · 40 s](https://youtu.be/4632WIVrc34) | [Guia](materiais/ilhas/agua/guia.pdf) |
+| [A cidade matemática](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/A-cidade-matematica.mcworld) | Conferir o troco e escolher um jardim para vedar | [Ver · 41 s](https://youtu.be/TW_oEpBJpLE) | [Guia](materiais/ilhas/cidade/guia.pdf) |
+| [A Madeira dos Descobrimentos](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/A-Madeira-dos-Descobrimentos.mcworld) | Confrontar cartas e relatos da chegada às ilhas | [Ver · 43 s](https://youtu.be/oXiTariaBDE) | [Guia](materiais/ilhas/viagem/guia.pdf) |
+| [A casa das oficinas](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/A-casa-das-oficinas.mcworld) | Planear, construir ou escrever, rever e apresentar | [Ver · 43 s](https://youtu.be/HAADzHVrnpc) | [Guia](materiais/ilhas/oficinas/guia.pdf) |
 
-Para uma demonstração de três minutos, começar na nascente de **A viagem da água**. Projetar o vídeo, pedir uma previsão, abrir a comporta e discutir se faz sentido dar quatro turnos de rega a cada terreno. Na pasta portátil, abrir `Comecar.html`. Cada PDF inclui uma página para o aluno e outra para o professor.
+## Como jogar
 
-| Mundo para importar | Desafio | Introdução | Teaser | PDF |
-|---|---|---|---|---|
-| [O Funchal de outros tempos](materiais/ilhas/funchal/funchal.mcworld) | Corrigir as legendas da Sé e de São Lourenço | [25 s](materiais/ilhas/funchal/introducao.mp4) | [41 s](materiais/ilhas/funchal/teaser.mp4) | [Arquivo](materiais/ilhas/funchal/guia.pdf) |
-| [A viagem da água](materiais/ilhas/agua/agua.mcworld) | Seguir a levada e negociar a rega de três poios | [24 s](materiais/ilhas/agua/introducao.mp4) | [40 s](materiais/ilhas/agua/teaser.mp4) | [Rega](materiais/ilhas/agua/guia.pdf) |
-| [A cidade matemática](materiais/ilhas/cidade/cidade.mcworld) | Conferir o troco e escolher o jardim para vedar | [25 s](materiais/ilhas/cidade/introducao.mp4) | [41 s](materiais/ilhas/cidade/teaser.mp4) | [Piquenique](materiais/ilhas/cidade/guia.pdf) |
-| [A Madeira dos Descobrimentos](materiais/ilhas/viagem/viagem.mcworld) | Confrontar cartas e relatos da chegada às ilhas | [27 s](materiais/ilhas/viagem/introducao.mp4) | [43 s](materiais/ilhas/viagem/teaser.mp4) | [Exposição](materiais/ilhas/viagem/guia.pdf) |
-| [A casa das oficinas](materiais/ilhas/oficinas/oficinas.mcworld) | Planear, construir ou escrever, rever e apresentar | [27 s](materiais/ilhas/oficinas/introducao.mp4) | [43 s](materiais/ilhas/oficinas/teaser.mp4) | [Plano](materiais/ilhas/oficinas/guia.pdf) |
+1. Descarregue o ficheiro `.mcworld` na primeira coluna. Se preferir a coleção completa, extraia primeiro o ZIP e procure a pasta **Mundos**. Mantenha cada `.mcworld` intacto.
+2. Abra o **Minecraft Education**, entre com a sua conta e escolha **Jogar → Importar**. Selecione o ficheiro e abra o mundo na biblioteca. As personagens e os comportamentos já estão incluídos. [Ajuda sobre a importação](https://edusupport.minecraft.net/hc/en-us/articles/360047555391-Import-Export-and-Manage-Worlds).
+3. Fale com a personagem à chegada e escolha **Começar**. Guarde o ficheiro original para criar uma cópia nova para cada grupo. Estes mundos foram ensaiados no Minecraft Education 1.26.33 para macOS. O jogo e a conta são necessários à parte.
 
-## Ponta do Pargo 2.2 · A luz na noite
+## Para a sala de aula
 
-[Ver o teaser com imagens do jogo · 45 s](materiais/pargo-costa/teaser.mp4) · [Só a introdução · 18 s](materiais/pargo-costa/introducao.mp4)
+**Uma demonstração em três minutos.** Projete [A viagem da água](https://youtu.be/4632WIVrc34) e pergunte se dar quatro turnos de rega a cada terreno será justo. Ouça uma previsão, fale com a Bia na nascente e siga até à comporta. O que muda quando a turma conta as filas dos poios?
 
-«Barco à escuta?» A Lia chama a turma para uma vigia. Aos 18 segundos, faça uma pausa e peça a cada par que desenhe de onde começaria a medir a altura da torre e a altitude da luz.
+Nos cinco percursos com [cartões de equipa](materiais/ilhas/Cartoes.pdf), distribua a primeira página do guia e reserve a segunda para quem orienta. O [guião da coleção](materiais/ilhas/README.md) inclui as introduções sem imagens de jogo, o [teaser coletivo de 44 segundos](materiais/ilhas/Cinco-mundos.mp4) e as instruções da [galeria local](materiais/ilhas/index.html).
 
-**[Mundo para Minecraft Education](materiais/pargo-costa/Ponta-do-Pargo.mcworld)** · **[Vigia noturna](materiais/pargo-costa/Vigia-noturna.pdf)** · **[Guia com mapa e soluções](materiais/pargo-costa/Guia-de-visita.pdf)** · **[Caderno dos alunos](materiais/pargo-costa/Caderno-de-campo.pdf)** · **[Resultados dos testes](materiais/pargo-costa/Validacao.md)**
+### Farol da Ponta do Pargo · A luz na noite
 
 ![Maqueta do farol, da praça e da costa da Madeira](materiais/pargo-costa/farol.jpg)
 
-No Mac mini, abrir o mundo **Ponta do Pargo 2.2 | A luz na noite**. Noutro dispositivo, importar o ficheiro `.mcworld` com o Minecraft Education. Para comparar a vista do convés de dia e de noite, escolher **Barco à noite** na Lia e **De dia** no Tomás. O [guião da aula](materiais/pargo-costa/README.md) inclui o ritmo do farol e uma [simulação para projetar](materiais/pargo-costa/Vigia.html). O relevo foi construído a partir de [dados geográficos regionais e fotografias do local](materiais/pargo-costa/Modelo.md). Os alunos observam a arriba do barco, procuram o barco do miradouro e propõem uma varanda para o museu. A investigação liga a altitude da luz à paisagem e a área da varanda ao comprimento da grade.
+A Lia chama a turma para uma vigia. Aos 18 segundos do [teaser](https://youtu.be/ecHHdSjegZw), faça uma pausa. Peça a cada par que desenhe de onde começaria a medir a altura da torre e a altitude da luz. Na praça, fale com a Lia e escolha **Barco à noite**. Para voltar a ver a costa de dia, fale com o Tomás.
 
-## Criar uma atividade
+[Introdução · 18 s](materiais/pargo-costa/introducao.mp4) · [Caderno dos alunos](materiais/pargo-costa/Caderno-de-campo.pdf) · [Vigia noturna](materiais/pargo-costa/Vigia-noturna.pdf) · [Guião de 50 minutos](materiais/pargo-costa/README.md) · [Relevo, escala e simulação](materiais/pargo-costa/Modelo.md)
+
+## Partilhar e adaptar
+
+Os conteúdos educativos originais de **Igor Almeida** estão sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt). Dê crédito, indique o que alterou e partilhe as adaptações nas mesmas condições. Consulte os [créditos, o exemplo de atribuição e as exclusões](CREDITOS.md) e o [texto da licença](LICENSE). O relevo do Farol adapta o MDT da Madeira, da DROTe, sob CC BY 4.0.
+
+Este projeto é independente. Não é um produto oficial do Minecraft. Não foi aprovado pela Mojang ou pela Microsoft nem está associado a estas empresas.
+
+## Oficina de criação
+
+[Ensaios dos cinco percursos](materiais/ilhas/Validacao.md) · [Ensaios do Farol](materiais/pargo-costa/Validacao.md) · [Vídeos e miniaturas](materiais/youtube/README.md) · [Preparar as descargas](ferramentas/Publicacao.md)
 
 | Ponto de partida | Ficheiro |
 |---|---|
@@ -45,7 +58,7 @@ No Mac mini, abrir o mundo **Ponta do Pargo 2.2 | A luz na noite**. Noutro dispo
 
 [Guia do docente em PDF](Guia-do-docente.pdf) · [Caderno original](materiais/pargo/Caderno-de-campo.pdf) · [Ensaio original no Mac mini](materiais/pargo/Validacao.md)
 
-No Mac mini, o primeiro exemplo chama-se «Ensaio Farol 7Q5». A construção e a introdução da Lia foram testadas na versão 1.26.33. A cópia original em Descargas no Mac foi preparada a partir do mundo guardado porque a exportação nativa bloqueou.
+O primeiro ensaio, em terreno plano, documenta a montagem manual da atividade. Para visitar a arriba e o mar, escolha o Farol da Ponta do Pargo na tabela acima.
 
 Inspirado na Ponta do Pargo, na Madeira. Uma encomenda fictícia liga a leitura da paisagem ao cálculo da área do retângulo. O 4.º ano é uma opção de demonstração. Há uma adaptação para o 3.º.
 
