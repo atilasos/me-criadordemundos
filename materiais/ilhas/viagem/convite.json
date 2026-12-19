@@ -1,0 +1,41 @@
+{
+ "voz": "George Goodriver",
+ "modelo": "Eleven v4",
+ "frases": [
+  "Orienta-te pela carta de bordo.",
+  "Desembarca na ilha de areia.",
+  "Na Madeira, procura a roda do engenho.",
+  "Inventa um símbolo para o teu mapa.",
+  "Que história vais contar?"
+ ],
+ "palavras": [
+  [0, 0.64, "Orienta-te"],
+  [0.693, 0.8, "pela"],
+  [0.96, 1.2, "carta"],
+  [1.28, 1.36, "de"],
+  [1.493, 2.16, "bordo."],
+  [2.24, 2.8, "Desembarca"],
+  [2.88, 2.96, "na"],
+  [3.08, 3.2, "ilha"],
+  [3.24, 3.28, "de"],
+  [3.4, 4.24, "areia."],
+  [4.28, 4.32, "Na"],
+  [4.4, 5.12, "Madeira,"],
+  [5.2, 5.52, "procura"],
+  [5.56, 5.6, "a"],
+  [5.68, 5.92, "roda"],
+  [6, 6.08, "do"],
+  [6.2, 7.04, "engenho."],
+  [7.12, 7.44, "Inventa"],
+  [7.52, 7.6, "um"],
+  [7.68, 8, "símbolo"],
+  [8.08, 8.16, "para"],
+  [8.2, 8.24, "o"],
+  [8.28, 8.4, "teu"],
+  [8.52, 9.2, "mapa."],
+  [9.24, 9.28, "Que"],
+  [9.36, 9.6, "história"],
+  [9.68, 9.76, "vais"],
+  [9.84, 10.4, "contar?"]
+ ]
+}
