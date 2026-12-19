@@ -63,9 +63,8 @@ def percursos(a):
         por_visitar-=grupo
     for nome,p in a.locais.items():
         assert any(p in g and a.destinos[nome][:3] in g for g in componentes),nome
-    if a.tema!='viagem':
-        assert len(componentes)==1,componentes
-    print(f'{len(metas)} pontos seguros, {len(componentes)} zonas ligadas a pé.')
+    assert len(componentes)==(3 if a.tema=='viagem' else 1),componentes
+    print(f'{len(metas)} pontos seguros. Zonas com ligações a pé: {len(componentes)}.')
 
 
 def guias(a,db,ed,cenas):
@@ -112,25 +111,63 @@ def guias(a,db,ed,cenas):
     print(len(vistos),'guias,', sum(len(c['buttons']) for c in cenas),'botões e rotas de ida e volta.')
 
 
-def efeitos(a):
-    alteracoes={}
-    for comandos in a.partilhadas.values():
+def tarefas(a):
+    """Conferir as quantidades das fichas nas grelhas e nos comandos de cada cenário."""
+    def bloco(x,y,z):
+        return BLOCOS[a.m.v[x+R,z+R,y+64]]
+
+    if a.tema=='oficinas':
+        for z in range(-5,6):
+            for x in range(-39,-33):
+                assert bloco(x,7,z)=='air' and bloco(x,6,z)=='water'
+            assert bloco(-40,7,z)==bloco(-33,7,z)=='birch_planks'
+        padrao=[bloco(x,8,-34) for x in range(-4,5)]
+        assert padrao==['blue_concrete','blue_concrete','yellow_concrete']*3
+    if a.tema=='cidade':
+        assert 1000-(2*240+135+190)==195
+        relva=np.isin(a.m.v[:,:,71],[BLOCOS.index(b) for b in ('lime_concrete','green_concrete')])
+        assert relva.sum()==48
+        for x,l,c,perimetro in ((18,6,4,20),(30,8,3,22)):
+            jardim=relva[x+R:x+R+l,R-26:R-26+c]
+            assert jardim.all() and jardim.size==24
+            com_borda=np.pad(jardim,1)
+            assert sum(np.diff(com_borda,axis=i).sum() for i in (0,1))==perimetro
+    if a.tema=='agua':
+        assert bloco(-56,27,-7)==bloco(60,7,0)=='water'
+        marcas=set()
+        for x,y,n in ((4,17,2),(22,14,4),(40,11,6)):
+            filas=[i for i in range(x,x+15) if bloco(i,y-1,8)=='coarse_dirt']
+            assert len(filas)==n
+            for i in filas:
+                assert all(bloco(i,y,z) in ('azalea','flowering_azalea','oak_leaves') for z in range(8,19,2))
+                marcas.add((i,y,5))
+
+    fases={}
+    for nome,comandos in a.partilhadas.items():
+        alteracoes=fases[nome]={}
         for cmd in comandos:
-            op,*args,bloco=cmd.split()
+            op,*args,material=cmd.split()
             assert op in ('fill','setblock')
             x,y,z,u,v,w=map(int,args if op=='fill' else args*2)
             for i in range(x,u+1):
                 for j in range(y,v+1):
                     for k in range(z,w+1):
                         assert abs(i)<R and abs(k)<R and -64<=j<320
-                        alteracoes[i,j,k]=bloco
-    for (x,y,z),estado in alteracoes.items():
-        assert BLOCOS[a.m.v[x+R,z+R,y+64]]==estado,(x,y,z,estado)
-    if a.tema=='cidade':
-        assert 1000-(2*240+135+190)==195
-        assert sum((a.m.v[:,:,71]==BLOCOS.index(b)).sum() for b in ('lime_concrete','green_concrete'))==48
+                        alteracoes[i,j,k]=material
     if a.tema=='agua':
-        assert len(a.partilhadas['regar'])==2+4+6==12
+        assert fases['regar']==dict.fromkeys(marcas,'sea_lantern')
+        assert all(fases['abrir'][-12,19,z]=='water' for z in (-8,-7,-6))
+    if a.tema=='funchal':
+        assert list(fases['datas'].values()).count('gold_block')==9
+        assert list(fases['datas'].values()).count('prismarine_bricks')==9
+    if fases:
+        repor=fases.pop('limpar' if a.tema=='funchal' else 'repor')
+        assert repor.keys()==set().union(*fases.values())
+        assert all(bloco(*p)==valor for p,valor in repor.items())
+        for acao in fases.values():
+            assert all(bloco(*p)!=valor for p,valor in acao.items())
+            for x,y,z,l,f in a.m.grelhas:
+                assert not any(x<=i<x+l and z<=k<z+f for i,j,k in acao)
 
 
 def testar(k):
@@ -138,11 +175,13 @@ def testar(k):
     ed=a.construir()
     print(ed.nome,flush=True)
     percursos(a)
-    efeitos(a)
+    tarefas(a)
     with TemporaryDirectory() as tmp,ZipFile(ed.ficheiro) as z:
         assert z.testzip() is None
         dados=carregar(z.read('level.dat')[8:])
-        assert str(dados['LevelName'])==ed.nome and not str(dados['EducationOid'])
+        assert str(dados['LevelName'])==ed.nome==z.read('levelname.txt').decode()
+        assert not any(str(dados[c]) for c in dados if c.startswith('Education') and c.endswith('Id'))
+        assert not str(dados['EducationOid'])
         assert tuple(dados['Spawn'+e].py_int for e in 'XYZ')==ed.chegada
         assert dados['immutableWorld'].py_int==1
         assert z.read('world_icon.jpeg')==ed.icone.read_bytes()
