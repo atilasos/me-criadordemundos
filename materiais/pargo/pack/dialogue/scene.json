@@ -1,0 +1,57 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:npc_dialogue": {
+    "scenes": [
+      {
+        "scene_tag": "pargo_lia",
+        "npc_name": "Lia | Faroleira",
+        "text": "No alto da arriba, o farol orienta os navios. Imagina uma varanda para o museu. Há 14 metros de grade para os quatro lados. Qual dos dois pisos dá para cercar à justa?",
+        "buttons": [
+          {
+            "name": "Começar",
+            "commands": [
+              "/title @initiator times 10 65 15",
+              "/title @initiator subtitle 14 metros para quatro lados",
+              "/title @initiator title A varanda do farol",
+              "/tellraw @initiator {\"rawtext\":[{\"text\":\"Compara o piso dourado e o azul. Mede o contorno de cada um. Depois, procura o Rui.\"}]}"
+            ]
+          },
+          {
+            "name": "Uma pista",
+            "commands": ["/tellraw @initiator {\"rawtext\":[{\"text\":\"Cada aresta mede um metro. Percorre as arestas de fora. Num canto, o mesmo bloco pode ter duas arestas de fora.\"}]}"]
+          }
+        ]
+      },
+      {
+        "scene_tag": "pargo_rui",
+        "npc_name": "Rui | Construtor",
+        "text": "E se houver uma varanda maior? Na grelha, constrói um piso retangular com 14 metros de contorno. Cada quadrado vale 1 m². Procura outras medidas. Fotografa a tua melhor proposta.",
+        "buttons": [
+          {
+            "name": "Uma pista",
+            "commands": ["/tellraw @initiator {\"rawtext\":[{\"text\":\"Os lados opostos são iguais. Quanto medem um lado curto e um comprido juntos? Experimenta larguras de 1, 2 e 3 metros.\"}]}"]
+          },
+          {
+            "name": "Verificar",
+            "commands": ["/tellraw @initiator {\"rawtext\":[{\"text\":\"Quantas filas tens? Quantos quadrados em cada fila? Explica por que a rotação do piso não cria uma nova solução. Entra na torre.\"}]}"]
+          }
+        ]
+      },
+      {
+        "scene_tag": "pargo_eva",
+        "npc_name": "Eva | Museu",
+        "text": "O farol começou a funcionar em 1922. A torre mede 14 m. A luz está a 312 m de altitude. Como podem os dois números estar certos? Explica o que manterias na paisagem.",
+        "buttons": [
+          {
+            "name": "Fonte",
+            "commands": ["/tellraw @initiator {\"rawtext\":[{\"text\":\"A Marinha regista a inauguração a 5 de junho de 1922. O Turismo da Madeira indica a altitude do foco. A varanda é uma invenção da turma.\"}]}"]
+          },
+          {
+            "name": "Apresentar",
+            "commands": ["/tellraw @initiator {\"rawtext\":[{\"text\":\"Mostra a planta e os cálculos. Distingue um facto e uma invenção. Pede uma crítica e melhora a proposta antes de a entregar.\"}]}"]
+          }
+        ]
+      }
+    ]
+  }
+}

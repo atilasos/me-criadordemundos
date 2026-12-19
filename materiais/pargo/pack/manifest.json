@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ponta do Pargo | A varanda do farol",
+    "description": "Oficina de Matemática e Estudo do Meio. Em mundo plano novo, usa /function pargo/preparar.",
+    "uuid": "f70e47f7-f7b7-4615-bfe8-9067e71fd9fc",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "0a93c95d-c780-4474-a6c2-9087830374dd",
+      "version": [1, 0, 0]
+    }
+  ]
+}

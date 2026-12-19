@@ -1,0 +1,8 @@
+amulet-leveldb==1.0.7
+amulet-nbt==2.1.8
+numpy==1.26.4
+scipy==1.17.1
+numba==0.68.1
+pillow==13.0.0
+rasterio==1.4.4
+reportlab==5.1.3

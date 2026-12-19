@@ -1,0 +1,41 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vigia noturna · Ponta do Pargo</title><style>
+:root{--border:#b2c4cd;--secondary:#d7e5ed;--foreground:#132f3d;--background:white;--card:white;--chart-1:#a9361a;--muted-foreground:#365161;--font-sans:system-ui,sans-serif;--font-mono:monospace;--radius:10px}
+body{max-width:1080px;padding:2.5% 3%;font:16px var(--font-sans);background:var(--background);color:var(--foreground)}
+@media(prefers-color-scheme: dark){:root{--border:#536a7d;--secondary:#293d4d;--foreground:#eff9ff;--background:#0b1521;--card:#152435;--chart-1:#ffe199;--muted-foreground:#c1d5e0}}
+</style><style>
+*{box-sizing:border-box}body{margin:auto}figure{margin:0;position:relative;overflow:hidden;border-radius:var(--radius);aspect-ratio:16/9}img{display:block;width:100%;height:auto}img[hidden],div[hidden]{display:none}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 9px}
+button{color:var(--foreground);font:500 13px var(--font-sans);cursor:pointer;border:1px solid var(--border);padding:6px 12px;border-radius:8px;background:var(--card)}
+button:hover{background:var(--secondary)}button[aria-pressed=true]{background:var(--foreground);color:var(--background);border-color:var(--foreground)}
+#barra{display:flex;align-items:center;gap:10px;margin-top:8px;min-height:36px}#barra[hidden]{display:none}
+.trilho{flex:1;position:relative;height:12px;border-radius:3px;background:var(--secondary);border:1px solid var(--border)}
+.trilho i{position:absolute;height:100%;background:var(--chart-1);border-radius:1px;width:2.5%}
+#tempo{width:63px;font:12px var(--font-mono);font-variant-numeric:tabular-nums;text-align:right}
+#agulha{position:absolute;background:var(--foreground);top:-5px;height:20px;left:0;width:2px}
+p{margin:8px 0 3px;color:var(--muted-foreground);font-size:12px;line-height:1.45}
+@media(max-width:480px){#barra{flex-wrap:wrap;gap:6px}.trilho{min-width:80px}nav{display:grid;grid-template-columns:repeat(3,1fr)}button{padding:7px 4px;font-size:12px}}
+</style></head><body>
+<nav aria-label="Vistas da Ponta do Pargo"><button aria-pressed="true" data-k="clarao">Noite</button><button aria-pressed="false" data-k="barco">Dia</button><button aria-pressed="false" data-k="costa">Arriba</button><button aria-pressed="false" data-k="farol">Farol</button><button aria-pressed="false" data-k="percurso">Recinto</button><button aria-pressed="false" data-k="oficina">Oficina</button></nav>
+<figure><img src="clarao.jpg" alt="Lanterna branca no alto da arriba vista do barco durante um clarão." id="clarao" ><img src="barco.jpg" alt="O mesmo ponto de observação durante o dia." id="barco" hidden><img src="costa.jpg" alt="Arriba de rocha vulcânica sobre o Atlântico." id="costa" hidden><img src="farol.jpg" alt="A torre, as alas brancas e o túnel junto à praça." id="farol" hidden><img src="percurso.jpg" alt="A praça junto ao farol, com o barco lá em baixo." id="percurso" hidden><img src="oficina.jpg" alt="Pisos de ouro e diamante e grelhas de construção." id="oficina" hidden><img src="eclipse.jpg" alt="Lanterna entre dois clarões, vista do convés." id="eclipse" hidden></figure>
+<div id="barra"><button id="acao">Ver o sinal</button><button id="resposta" aria-pressed="false">Mostrar ritmo</button><div class="trilho" aria-hidden="true" hidden><i style="left:0"></i><i style="left:16.5%"></i><i style="left:33%"></i><div id="agulha"></div></div><span id="tempo" hidden>0,0 s</span></div>
+<p id="legenda">Simulação a partir dos blocos do mundo. Quantos clarões há entre duas pausas longas?</p>
+<script>
+const $=id=>document.getElementById(id);
+let iniciou=0,tempo=0,quadro=0,ultimo='clarao';
+function vista(nome){if(ultimo!==nome){$(ultimo).hidden=true;$(nome).hidden=false;ultimo=nome}}
+function parar(){cancelAnimationFrame(quadro);quadro=0;$('acao').textContent=tempo>0?'Continuar':'Ver o sinal'}
+function pintar(t){
+ const s=t%20, luz=s<.5||(s>=3.3&&s<3.8)||(s>=6.6&&s<7.1);
+ vista(luz?'clarao':'eclipse');
+ $('agulha').style.left=(5*s)+'%';$('tempo').textContent=s.toFixed(1).replace('.',',')+' s'
+}
+function atualizar(t){tempo=(t-iniciou)/1000;pintar(tempo);quadro=requestAnimationFrame(atualizar)}
+$('acao').onclick=()=>{if(quadro)parar();else{iniciou=performance.now()-1000*tempo;$('acao').textContent='Pausa';quadro=requestAnimationFrame(atualizar)}}
+$('resposta').onclick=()=>{const t=document.querySelector('.trilho'); t.hidden=!t.hidden;$('tempo').hidden=t.hidden;$('resposta').textContent=t.hidden?'Mostrar ritmo':'Ocultar ritmo';$('resposta').setAttribute('aria-pressed',String(!t.hidden))};
+const botoes=document.querySelectorAll('nav button');
+for(const el of botoes)el.onclick=()=>{
+ tempo=0;parar();pintar(0);const nome=el.dataset.k;vista(nome);
+ for(const b of botoes)b.setAttribute('aria-pressed',String(b===el));
+ $('barra').hidden=nome!=='clarao';$('legenda').textContent=nome==='clarao'?'Simulação a partir dos blocos do mundo. Quantos clarões há entre duas pausas longas?':$(nome).alt+' Vista calculada a partir dos blocos.'};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)parar()});
+</script></body></html>
