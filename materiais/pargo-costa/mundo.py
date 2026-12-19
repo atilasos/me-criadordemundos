@@ -1,6 +1,7 @@
 """Monta um mundo Education com chunks Bedrock v9 e diálogos incorporados."""
 import json
 import struct
+from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,7 +11,7 @@ import amulet_nbt as n
 import leveldb
 import numpy as np
 
-from terreno import Cabo, R, BLOCOS, BASE
+from terreno import Cabo, BLOCOS, BASE
 from farol import Recinto
 from luz import funcoes
 from roteiro import CHEGADA, LOCAIS, FALAS
@@ -22,6 +23,35 @@ UUID = '23097c53-558f-4428-9d8b-25c9ca1a7be4'
 VERSAO = [2,2,0]
 PASTA = 'behavior_packs/CostaPargo/'
 NBT = dict(compressed=False, little_endian=True)
+
+
+@dataclass(frozen=True)
+class Edicao:
+    nome: str
+    ficheiro: Path
+    chegada: tuple
+    locais: dict
+    falas: dict
+    etiquetas: list
+    pasta: str
+    uuid: str
+    modulo: str
+    versao: list
+    descricao: str
+    comandos: dict
+    icone: Path
+    tick: tuple = ()
+
+
+def farol():
+    etiquetas = ['costa_'+tag for tag in ('lia','rui','eva','tomas','ines')]
+    fun = {'costa/'+k:v for k,v in funcoes().items()}
+    fun['costa/inicio'] = ['tp @s 5.5 98 -30.5 8 -7']
+    fun['costa/guias'] = ['dialogue change @e[type=npc,tag='+tag+',c=1] '+tag for tag in etiquetas]
+    return Edicao(NOME, FICHEIRO, CHEGADA, LOCAIS, FALAS, etiquetas, PASTA, UUID,
+                  '97197603-ca49-4c79-9ad9-d3c58824fc9a', VERSAO,
+                  'Visita à Ponta da Vigia. Madeira, Portugal.', fun,
+                  BASE/'fonte'/'world_icon.jpeg', ('costa/relogio',))
 
 
 def carregar(buf):
@@ -90,6 +120,8 @@ def camada(blocos,paleta):
 
 
 def terreno(db,m):
+    R = m.v.shape[0]//2
+    assert R%16 == 0 and m.v.shape == (2*R,2*R,384)
     paleta = [estado(b) for b in BLOCOS]
     for x in range(-R,R,16):
         lote = {}
@@ -113,18 +145,18 @@ def terreno(db,m):
         db.putBatch(lote)
 
 
-def personagens(modelo,db):
+def personagens(modelo,db,ed):
     cenas = []
-    for i,(nome,(x,y,z)) in enumerate(LOCAIS.items()):
-        ator = carregar(modelo.read('npc/'+(nome if i<3 else 'Lia')+'.nbt'))
+    for i,(nome,(x,y,z)) in enumerate(ed.locais.items()):
+        ator = carregar(modelo.read('npc/'+('Lia','Rui','Eva','Lia','Lia')[i]+'.nbt'))
         chave = struct.pack('>II',1,16+i)
         ator['UniqueID'] = n.LongTag(-(2**32)+16+i)
         ator['internalComponents']['EntityStorageKeyComponent']['StorageKey'] = n.StringTag(chave.decode())
         ator['Pos'] = n.ListTag([n.FloatTag(t) for t in (x+.5,y,z+.5)])
         ator['Rotation'] = n.ListTag([n.FloatTag(180 if i!=2 else -90),n.FloatTag(0)])
-        cargo, texto, botoes = FALAS[nome]
+        cargo, texto, botoes = ed.falas[nome]
         nome_longo = nome+' | '+cargo
-        tag = 'costa_'+['lia','rui','eva','tomas','ines'][i]
+        tag = ed.etiquetas[i]
         ator['CustomName'] = n.StringTag(nome)
         ator['RawtextName'] = n.StringTag(nome_longo)
         ator['Tags'] = n.ListTag([n.StringTag(tag)])
@@ -143,16 +175,16 @@ def personagens(modelo,db):
     return cenas
 
 
-def dados_mundo(modelo):
+def dados_mundo(modelo,ed):
     original = modelo.read('level.dat')
     a = carregar(original[8:])
-    # Geração só além dos 768 × 768 blocos escritos. O visitante fica dentro da costa.
+    # Geração só além da malha escrita. O visitante fica dentro da costa.
     externo = json.loads(str(a['FlatWorldLayers']))
     externo['block_layers'] = [dict(block_name='minecraft:'+b,count=i)
                                for b,i in [('bedrock',1),('stone',30),('water',33)]]
     a['FlatWorldLayers'] = n.StringTag(json.dumps(externo)+'\n')
-    a['LevelName'] = n.StringTag(NOME)
-    for eixo,num in zip('XYZ',CHEGADA):
+    a['LevelName'] = n.StringTag(ed.nome)
+    for eixo,num in zip('XYZ',ed.chegada):
         a['Spawn'+eixo] = n.IntTag(num)
     for k in ('domobspawning','allowmobs','spawnMobs','allowdestructiveobjects','dofiretick',
               'tntexplodes','pvp','falldamage','drowningdamage','dodaylightcycle','doweathercycle',
@@ -167,26 +199,25 @@ def dados_mundo(modelo):
     return original[:4]+struct.pack('<i',len(data))+data
 
 
-def pacote(z,cenas):
+def pacote(z,cenas,ed):
     def escrever(nome,valor):
         z.writestr(nome,json.dumps(valor,ensure_ascii=False,indent=2))
-    info = dict(uuid=UUID,version=VERSAO,name=NOME)
-    escrever('world_behavior_packs.json',[dict(pack_id=UUID,version=VERSAO)])
+    info = dict(uuid=ed.uuid,version=ed.versao,name=ed.nome)
+    escrever('world_behavior_packs.json',[dict(pack_id=ed.uuid,version=ed.versao)])
     escrever('world_behavior_pack_history.json',dict(packs=[dict(**info,can_be_redownloaded=False)]))
     escrever('world_resource_packs.json',[])
-    escrever(PASTA+'manifest.json',dict(format_version=2,
-             header=dict(**info,min_engine_version=[1,21,0],description='Visita à Ponta da Vigia. Madeira, Portugal.'),
-             modules=[dict(type='data',uuid='97197603-ca49-4c79-9ad9-d3c58824fc9a',version=VERSAO)]))
-    escrever(PASTA+'dialogue/scene.json',{'format_version':'1.20.80','minecraft:npc_dialogue':dict(scenes=cenas)})
-    escrever(PASTA+'functions/tick.json',{'values':['costa/relogio']})
-    for nome, comandos in funcoes().items():
-        z.writestr(PASTA+'functions/costa/'+nome+'.mcfunction','\n'.join(comandos)+'\n')
-    z.writestr(PASTA+'functions/costa/inicio.mcfunction','tp @s 5.5 98 -30.5 8 -7\n')
-    z.writestr(PASTA+'functions/costa/guias.mcfunction',''.join(
-        'dialogue change @e[type=npc,tag='+c['scene_tag']+',c=1] '+c['scene_tag']+'\n' for c in cenas))
+    escrever(ed.pasta+'manifest.json',dict(format_version=2,
+             header=dict(**info,min_engine_version=[1,21,0],description=ed.descricao),
+             modules=[dict(type='data',uuid=ed.modulo,version=ed.versao)]))
+    escrever(ed.pasta+'dialogue/scene.json',{'format_version':'1.20.80','minecraft:npc_dialogue':dict(scenes=cenas)})
+    if ed.tick:
+        escrever(ed.pasta+'functions/tick.json',{'values':ed.tick})
+    for nome, comandos in ed.comandos.items():
+        z.writestr(ed.pasta+'functions/'+nome+'.mcfunction','\n'.join(comandos)+'\n')
 
 
-def gerar(m):
+def gerar(m,ed=None):
+    ed = ed or farol()
     with TemporaryDirectory() as pasta, ZipFile(MODELO) as modelo:
         destino = Path(pasta)/'db'
         db = leveldb.LevelDB(str(destino),create_if_missing=True)
@@ -199,21 +230,21 @@ def gerar(m):
                 clock['clocks'][0]['Time']=n.IntTag(3500)
                 data=serializar(clock)
             db.put(k.encode(),data)
-        cenas = personagens(modelo,db)
+        cenas = personagens(modelo,db,ed)
         terreno(db,m)
         db.compact()
         db.close()
-        with ZipFile(FICHEIRO,'w',ZIP_DEFLATED,compresslevel=7) as z:
-            z.writestr('level.dat',dados_mundo(modelo))
-            z.writestr('levelname.txt',NOME.encode())
-            pacote(z,cenas)
+        with ZipFile(ed.ficheiro,'w',ZIP_DEFLATED,compresslevel=7) as z:
+            z.writestr('level.dat',dados_mundo(modelo,ed))
+            z.writestr('levelname.txt',ed.nome.encode())
+            pacote(z,cenas,ed)
             for p in sorted(destino.iterdir()):
                 if p.name not in ('LOCK','LOG','LOG.old'):
                     z.write(p,'db/'+p.name)
-            icon = BASE/'fonte'/'world_icon.jpeg'
+            icon = ed.icone
             if icon.exists():
                 z.write(icon,'world_icon.jpeg')
-    print(FICHEIRO, FICHEIRO.stat().st_size)
+    print(ed.ficheiro, ed.ficheiro.stat().st_size)
 
 
 if __name__ == '__main__':
