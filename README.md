@@ -4,18 +4,18 @@
 
 Seis mundos gratuitos para explorar a Madeira no **Minecraft Education**, em português europeu. As atividades foram pensadas para o 1.º ciclo, com propostas para o 4.º ano, a pares ou em família. Reserve 45 a 50 minutos por aventura.
 
-**[Descarregar os seis mundos e as fichas (ZIP)](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/Madeira-em-blocos.zip)** · [Folha A4 para descarregar os mundos por QR](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/Madeira-Mundos.pdf) · [Folha A4 para ver os vídeos por QR](materiais/youtube/Madeira-YouTube.pdf)
+**[Descarregar os seis mundos e as fichas (ZIP)](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.1/Madeira-em-blocos.zip)** · [Folha A4 para descarregar os mundos por QR](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.1/Madeira-Mundos.pdf) · [Folha A4 para ver os vídeos por QR](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.1/Madeira-YouTube.pdf)
 
 ## Escolha um mundo
 
-| Descarregar para jogar | Desafio | Ver no YouTube | Guia em PDF |
+| Descarregar para jogar | Desafio | Canal escolar | Guia em PDF |
 |---|---|---|---|
-| [Farol da Ponta do Pargo](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/Ponta-do-Pargo.mcworld) | Descobrir o ritmo da luz a partir do barco | [Ver · 45 s](https://youtu.be/ecHHdSjegZw) | [Guia](materiais/pargo-costa/Guia-de-visita.pdf) |
-| [O Funchal de outros tempos](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/O-Funchal-de-outros-tempos.mcworld) | Investigar as legendas trocadas da Sé e de São Lourenço | [Ver · 41 s](https://youtu.be/SrXzAiGXmQQ) | [Guia](materiais/ilhas/funchal/guia.pdf) |
-| [A viagem da água](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/A-viagem-da-agua.mcworld) | Seguir a levada e negociar a rega de três poios | [Ver · 40 s](https://youtu.be/4632WIVrc34) | [Guia](materiais/ilhas/agua/guia.pdf) |
-| [A cidade matemática](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/A-cidade-matematica.mcworld) | Conferir o troco e escolher um jardim para vedar | [Ver · 41 s](https://youtu.be/TW_oEpBJpLE) | [Guia](materiais/ilhas/cidade/guia.pdf) |
-| [A Madeira dos Descobrimentos](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/A-Madeira-dos-Descobrimentos.mcworld) | Confrontar cartas e relatos da chegada às ilhas | [Ver · 43 s](https://youtu.be/oXiTariaBDE) | [Guia](materiais/ilhas/viagem/guia.pdf) |
-| [A casa das oficinas](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/A-casa-das-oficinas.mcworld) | Planear, construir ou escrever, rever e apresentar | [Ver · 43 s](https://youtu.be/HAADzHVrnpc) | [Guia](materiais/ilhas/oficinas/guia.pdf) |
+| [Farol da Ponta do Pargo](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/Ponta-do-Pargo.mcworld) | Descobrir o ritmo da luz a partir do barco | [Ver · 45 s](https://youtu.be/h-cm1OzmdzA) | [Guia](materiais/pargo-costa/Guia-de-visita.pdf) |
+| [O Funchal de outros tempos](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/O-Funchal-de-outros-tempos.mcworld) | Investigar as legendas trocadas da Sé e de São Lourenço | [Ver · 41 s](https://youtu.be/VzFcABplEj8) | [Guia](materiais/ilhas/funchal/guia.pdf) |
+| [A viagem da água](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/A-viagem-da-agua.mcworld) | Seguir a levada e negociar a rega de três poios | [Ver · 40 s](https://youtu.be/PV1pltfUFXc) | [Guia](materiais/ilhas/agua/guia.pdf) |
+| [A cidade matemática](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/A-cidade-matematica.mcworld) | Conferir o troco e escolher um jardim para vedar | [Ver · 41 s](https://youtu.be/SImNM90v_8c) | [Guia](materiais/ilhas/cidade/guia.pdf) |
+| [A Madeira dos Descobrimentos](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/A-Madeira-dos-Descobrimentos.mcworld) | Confrontar cartas e relatos da chegada às ilhas | [Ver · 43 s](https://youtu.be/L3g_yotgbDQ) | [Guia](materiais/ilhas/viagem/guia.pdf) |
+| [A casa das oficinas](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.0/A-casa-das-oficinas.mcworld) | Planear, construir ou escrever, rever e apresentar | [Ver · 43 s](https://youtu.be/5VG_uPiq6hU) | [Guia](materiais/ilhas/oficinas/guia.pdf) |
 
 ## Como jogar
 
@@ -25,7 +25,7 @@ Seis mundos gratuitos para explorar a Madeira no **Minecraft Education**, em por
 
 ## Para a sala de aula
 
-**Uma demonstração em três minutos.** Projete [A viagem da água](https://youtu.be/4632WIVrc34) e pergunte se dar quatro turnos de rega a cada terreno será justo. Ouça uma previsão, fale com a Bia na nascente e siga até à comporta. O que muda quando a turma conta as filas dos poios?
+**Uma demonstração em três minutos.** Projete [A viagem da água](https://youtu.be/PV1pltfUFXc) e pergunte se dar quatro turnos de rega a cada terreno será justo. Ouça uma previsão, fale com a Bia na nascente e siga até à comporta. O que muda quando a turma conta as filas dos poios?
 
 Nos cinco percursos com [cartões de equipa](materiais/ilhas/Cartoes.pdf), distribua a primeira página do guia e reserve a segunda para quem orienta. O [guião da coleção](materiais/ilhas/README.md) inclui as introduções sem imagens de jogo, o [teaser coletivo de 44 segundos](materiais/ilhas/Cinco-mundos.mp4) e as instruções da [galeria local](materiais/ilhas/index.html).
 
@@ -33,7 +33,7 @@ Nos cinco percursos com [cartões de equipa](materiais/ilhas/Cartoes.pdf), distr
 
 ![Maqueta do farol, da praça e da costa da Madeira](materiais/pargo-costa/farol.jpg)
 
-A Lia chama a turma para uma vigia. Aos 18 segundos do [teaser](https://youtu.be/ecHHdSjegZw), faça uma pausa. Peça a cada par que desenhe de onde começaria a medir a altura da torre e a altitude da luz. Na praça, fale com a Lia e escolha **Barco à noite**. Para voltar a ver a costa de dia, fale com o Tomás.
+A Lia chama a turma para uma vigia. Aos 18 segundos do [teaser](https://youtu.be/h-cm1OzmdzA), faça uma pausa. Peça a cada par que desenhe de onde começaria a medir a altura da torre e a altitude da luz. Na praça, fale com a Lia e escolha **Barco à noite**. Para voltar a ver a costa de dia, fale com o Tomás.
 
 [Introdução · 18 s](materiais/pargo-costa/introducao.mp4) · [Caderno dos alunos](materiais/pargo-costa/Caderno-de-campo.pdf) · [Vigia noturna](materiais/pargo-costa/Vigia-noturna.pdf) · [Guião de 50 minutos](materiais/pargo-costa/README.md) · [Relevo, escala e simulação](materiais/pargo-costa/Modelo.md)
 

@@ -15,11 +15,11 @@ python -B ferramentas/publicacao.py
 (cd entregas/publicacao && sha256sum -c SHA256SUMS.txt)
 ```
 
-O [programa](publicacao.py) prepara em `entregas/publicacao/` seis ficheiros de jogo, uma folha A4 para os descarregar, o ZIP de sala de aula e as somas SHA-256. A folha para ver os vídeos também vai dentro do ZIP. Os originais de jogo ficam intactos. A geração é local e não altera o GitHub nem o YouTube.
+O [programa](publicacao.py) prepara em `entregas/publicacao/` seis ficheiros de jogo, duas folhas A4, o ZIP de sala de aula e as somas SHA-256. Uma folha abre os vídeos no canal escolar e a outra descarrega os mundos. Ambas vão também dentro do ZIP. Os originais de jogo ficam intactos. A geração é local e não altera o GitHub nem o YouTube.
 
 ## Publicar uma nova edição
 
-1. Escolha uma nova versão para a coleção e atualize as ligações da ficha, das descrições e da página inicial em conjunto. Preserve as versões anteriores para manter válidos os QR já impressos.
+1. Escolha uma nova versão para a coleção e atualize as ligações da ficha, das descrições e da página inicial em conjunto. Preserve as versões anteriores para manter válidos os QR já impressos. Se só mudar o canal, mantenha os endereços dos mundos e atualize as ligações dos vídeos e das folhas. Execute `python -B materiais/youtube/cartaz.py` para atualizar a cópia da folha dos vídeos no repositório.
 2. Confira a autoria, os [créditos](../CREDITOS.md), as fichas e a versão do jogo usada no ensaio. Se o conteúdo dos mundos mudou, teste a importação no Minecraft Education.
-3. Gere os ficheiros. Na versão correspondente do GitHub, anexe apenas os oito ficheiros enumerados em `SHA256SUMS.txt` e o próprio ficheiro de somas.
+3. Gere os ficheiros. Na versão correspondente do GitHub, anexe apenas os ficheiros enumerados em `SHA256SUMS.txt` e o próprio ficheiro de somas.
 4. Descarregue cada ficheiro sem autenticação e compare as somas. Abra a folha A4 e confirme que cada QR aponta para o mundo da imagem. Só depois atualize as descrições nos vídeos existentes.
