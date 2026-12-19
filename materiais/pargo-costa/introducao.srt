@@ -1,0 +1,19 @@
+1
+00:00:03,120 --> 00:00:04,870
+Barco à escuta?
+
+2
+00:00:05,040 --> 00:00:08,480
+Daqui fala a Lia, faroleira da Ponta do Pargo.
+
+3
+00:00:08,680 --> 00:00:11,580
+A minha torre mede catorze metros.
+
+4
+00:00:11,810 --> 00:00:15,390
+Mas a luz está a trezentos e doze metros acima do mar.
+
+5
+00:00:15,600 --> 00:00:17,920
+Como é que isso é possível?

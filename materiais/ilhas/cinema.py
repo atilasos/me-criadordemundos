@@ -7,7 +7,7 @@ import numpy as np
 from numba import njit
 from PIL import Image
 
-from paisagem import BLOCOS, R
+from paisagem import BLOCOS
 from vistas import CORES
 
 
@@ -48,12 +48,13 @@ PALETA.update(light_blue_stained_glass='36576b',grass_block='95b956',water='177f
 @njit(cache=True)
 def faces(v,cores,formas,agua):
     # Cada instância descreve uma face, quatro valores de oclusão e a sombra solar.
-    saida=np.empty((1200000,13),dtype=np.float32)
+    raio=(len(v)-2)//2
+    saida=np.empty((max(1200000,16*raio**2),13),dtype=np.float32)
     n=0
     eixos=((1,0,0),(0,1,0),(0,0,1))
     for ix in range(1,len(v)-1):
         for iz in range(1,len(v)-1):
-            for iy in range(43,211):
+            for iy in range(43,256):
                 i=v[ix,iz,iy]
                 if not i:
                     continue
@@ -68,9 +69,9 @@ def faces(v,cores,formas,agua):
                         continue
                     assert n<len(saida)
                     q=saida[n]
-                    q[0]=ix-R-1
+                    q[0]=ix-raio-1
                     q[1]=iy-64
-                    q[2]=iz-R-1
+                    q[2]=iz-raio-1
                     q[3]=lado
                     # O fundo de baixa profundidade ilumina a água junto à costa.
                     prof=0
@@ -210,15 +211,19 @@ def matriz(olho,alvo,angulo,razao):
 
 
 class Camara:
+    mar_vert=MAR_VERT
+    mar_frag=MAR_FRAG
+    bloco_frag=FRAGMENT
+
     def __init__(self,m,w=1280,h=720):
         self.w,self.h=w,h
         ctx=self.ctx=gl.create_standalone_context(backend=os.getenv('ILHAS_GL','egl'))
         ctx.enable(gl.DEPTH_TEST)
         self.alvo=ctx.simple_framebuffer((w,h),components=4,samples=4)
         self.frame=ctx.simple_framebuffer((w,h),components=4)
-        self.mar=ctx.program(vertex_shader=MAR_VERT,fragment_shader=MAR_FRAG)
+        self.mar=ctx.program(vertex_shader=self.mar_vert,fragment_shader=self.mar_frag)
         self.plano=ctx.vertex_array(self.mar,[])
-        self.shader=ctx.program(vertex_shader=VERTEX,fragment_shader=FRAGMENT)
+        self.shader=ctx.program(vertex_shader=VERTEX,fragment_shader=self.bloco_frag)
         cores=np.array([list(bytes.fromhex(PALETA[b])) for b in BLOCOS],dtype='f')/255.
         formas=np.array([1 if b.endswith('_slab') else 2 if b.endswith('_fence') or b=='iron_bars'
                           else 3 if b.endswith('_carpet') else 4 if b=='water'
