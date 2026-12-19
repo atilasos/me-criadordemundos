@@ -20,6 +20,10 @@ Para uma demonstração de três minutos, começar na nascente de **A viagem da 
 
 ## Ponta do Pargo 2.2 · A luz na noite
 
+[Ver o teaser com imagens do jogo · 45 s](materiais/pargo-costa/teaser.mp4) · [Só a introdução · 18 s](materiais/pargo-costa/introducao.mp4)
+
+«Barco à escuta?» A Lia chama a turma para uma vigia. Aos 18 segundos, faça uma pausa e peça a cada par que desenhe de onde começaria a medir a altura da torre e a altitude da luz.
+
 **[Mundo para Minecraft Education](materiais/pargo-costa/Ponta-do-Pargo.mcworld)** · **[Vigia noturna](materiais/pargo-costa/Vigia-noturna.pdf)** · **[Guia com mapa e soluções](materiais/pargo-costa/Guia-de-visita.pdf)** · **[Caderno dos alunos](materiais/pargo-costa/Caderno-de-campo.pdf)** · **[Resultados dos testes](materiais/pargo-costa/Validacao.md)**
 
 ![Maqueta do farol, da praça e da costa da Madeira](materiais/pargo-costa/farol.jpg)

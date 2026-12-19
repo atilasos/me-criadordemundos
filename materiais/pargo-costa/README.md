@@ -2,11 +2,25 @@
 
 **4.º ano · 50 minutos · A pares · Matemática, Estudo do Meio e Português**
 
+**[Ver o teaser · 45 s](teaser.mp4)** · [Só a introdução · 18 s](introducao.mp4) · [Legendas do teaser](teaser.srt) · [Legendas da introdução](introducao.srt)
+
 [Importar o mundo](Ponta-do-Pargo.mcworld) · [Guia com mapa e soluções](Guia-de-visita.pdf) · [Imprimir o caderno de campo](Caderno-de-campo.pdf) · [Consultar as fontes e o método](Modelo.md) · [Ver os testes](Validacao.md)
 
 ![A torre branca e a lanterna vermelha no alto da arriba, com o Atlântico em redor do cabo](costa.jpg)
 
 *Vista calculada a partir dos blocos. O aspeto no Minecraft Education depende da luz, da distância de visualização e das texturas.*
+
+## Barco à escuta?
+
+Projetar o teaser antes de entrar no mundo. A Lia, faroleira da nossa história, chama o barco pelo rádio. Os dois filmes têm voz em português europeu e legendas visíveis.
+
+| Quando parar | Pergunta para a turma |
+|---|---|
+| 17 s, com a arriba à vista | A torre mede 14 metros e a luz está a 312 metros acima do mar. Onde começarias a medir cada uma destas alturas? |
+| 31 s, junto à grelha | Que peça colocarias a seguir? Desenha outra possibilidade. |
+| 37 s, ao anoitecer | Para onde vais olhar? Como podes registar o que vires sem perder o sinal seguinte? |
+
+O teaser mostra o início de uma construção e dois breves momentos de luz, de pontos de vista diferentes. Para investigar o ritmo completo, entrar no mundo e escolher **Barco à noite** na Lia. A [nota de filmagem](Validacao.md#filmagem-do-teaser) distingue os planos da maqueta dos excertos gravados no Minecraft Education.
 
 ## Onde encontrar a versão noturna
 
