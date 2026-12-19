@@ -16,6 +16,8 @@ NOITE = (5,22,36)
 AMBAR = '#ffdb84'
 ESPUMA = '#91f5e1'
 AEREOS = (72, 54, 91, 85, 153)
+JOGO = (77, 80, 84, 111, 116, 100, 103)
+LUGARES = ('Na praça','A torre','O miradouro','A oficina','No convés','Vigia noturna','A lanterna')
 # Silêncios medidos no áudio da Lia. As duas partes da frase da varanda são contínuas.
 PAUSAS = (0, 1.06, 4.07, 6.72, 9.99, 11.6, 13.18, 15.03, 17.0, 20.31, 22.1, 23.99, 25.17, 27.44)
 INTRO = BASE/'introducao.mp4'
@@ -97,10 +99,10 @@ def subtitulos(banda):
             for inicio,fim,frase in banda.legendas]
 
 
-def legendar(im,t,placas):
+def legendar(im,t,placas,esquerda=False):
     for inicio,fim,placa in placas:
         if inicio <= t < fim:
-            imprimir(im,placa,(W-placa.width)//2,H-placa.height-52)
+            imprimir(im,placa,46 if esquerda else (W-placa.width)//2,H-placa.height-52)
             return
 
 
@@ -132,5 +134,67 @@ def introducao():
     gravar(INTRO,total,TITULO+' · Barco à escuta?',imagens(),som)
 
 
+def local(nome):
+    f = fonte('Sans-Bold',23)
+    w = round(f.getlength(nome))+71
+    selo = Image.new('RGBA',(w,52))
+    d = ImageDraw.Draw(selo)
+    d.rounded_rectangle((0,0,w-1,51),radius=10,fill=NOITE+(222,))
+    for j in range(3):
+        x,y = 16+8*j,26-4*j
+        d.rectangle((x,y,x+6,y+6),fill=ESPUMA)
+    texto(selo,51,25,nome,f)
+    return selo
+
+
+def teaser(video,cortes):
+    total = sum(JOGO)
+    som = Som(total/FPS)
+    # Uma frase por local, com tempo para procurar o barco e esperar pela luz.
+    for i,n in enumerate(JOGO):
+        inicio = sum(JOGO[:i])/FPS
+        fim = inicio+n/FPS
+        if i < 5:
+            som.ambiente('funchal',i,inicio,n/FPS)
+        if i == 3:
+            a,b = cortes['planos'][i]
+            for toque in cortes['pecas']:
+                assert a < toque < b
+                som.batida(inicio+(toque-a)/(b-a)*n/FPS,'oficinas')
+        if i < 4:
+            som.lia(5+i,inicio+.26,fim-.4)
+        elif i == 4:
+            som.lia(10,inicio+.25,inicio+2.18)
+            som.lia(11,inicio+2.37,fim-.18)
+        elif i == 5:
+            som.lia(12,inicio+2.29,fim-.09)
+        else:
+            som.lia(13,inicio+.3,fim-.45)
+    placas = subtitulos(som)
+    # Abrir as sombras para projeção, sem desenhar nem prolongar o sinal.
+    noite = [round(255*(v/255)**.77) for v in range(256)]*3
+    def imagens():
+        for i,n in enumerate(JOGO):
+            selo = local(LUGARES[i])
+            a,b = cortes['planos'][i]
+            janela = cortes.get('recortes',{}).get(str(i),cortes['janela'])
+            for j,im in enumerate(recorte(video,janela,a,b,n)):
+                if i >= 5:
+                    im = im.point(noite)
+                if i == 0 and j < 6:
+                    im = Image.blend(Image.new('RGB',(W,H),NOITE),im,j/6)
+                r = min(1.,j/5,(n-j)/4)
+                imprimir(im,selo,45-12*(1-r)**2,38,r)
+                legendar(im,(sum(JOGO[:i])+j)/FPS,placas,esquerda=i==0)
+                if i == len(JOGO)-1 and n-j < 14:
+                    im = Image.blend(Image.new('RGB',(W,H),NOITE),im,(n-j)/14)
+                yield im
+    gravar(BASE/'teaser.mp4',total,TITULO+' · A luz na noite',imagens(),som,INTRO)
+
+
 if __name__ == '__main__':
-    introducao()
+    if len(sys.argv) == 1:
+        introducao()
+    else:
+        cortes = Path(sys.argv[2]) if len(sys.argv) == 3 else BASE/'cortes.json'
+        teaser(Path(sys.argv[1]),json.loads(cortes.read_text()))
