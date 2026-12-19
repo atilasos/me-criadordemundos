@@ -55,3 +55,26 @@ O comando de diálogo abriu a conversa com a Lia e o botão **Barco à noite** l
 [Captura durante o clarão](ensaio/clarao.png) · [Captura durante a pausa](ensaio/pausa.png) · Regresso ao dia no Mac mini
 
 Os dois PNG noturnos são capturas do jogo no Mac, transferidas sem alterações. A ficha e a simulação de sala usam separadamente as vistas calculadas da maqueta. As três fichas PDF e a simulação com as imagens incorporadas foram guardadas na pasta da atividade no Mac.
+
+## Filmagem do teaser
+
+A [introdução](introducao.mp4) tem cinco planos calculados sobre os blocos da paisagem com a [câmara 3D](atlantico.py). Aos 18,20 s, o [teaser](teaser.mp4) passa para sete planos em primeira pessoa gravados no Minecraft Education no Mac mini. A aproximação à Lia, o percurso junto à torre, a procura do barco, os primeiros blocos da varanda e a observação da luz foram programados numa cópia de filmagem. A gravação inclui apenas a janela do jogo, sem áudio. A voz da Lia é a Beatriz da ElevenLabs. A música, o mar, os passos e a colocação dos blocos foram sonorizados na montagem.
+
+O estúdio conserva os ficheiros da base de dados e as funções da lanterna da versão 2.2. A filmagem terminou no título «Fim». O ficheiro da turma manteve o SHA-256 registado acima. O original de trabalho, com 2 128 fotogramas a 30 fps em 1920 × 1080, fica fora da distribuição.
+
+Nos dois planos noturnos, a montagem conserva a velocidade do jogo, aproxima a imagem e clareia as sombras. A luz vem do próprio jogo. A passagem do convés para junto da torre liga observações distintas. Os clarões começam aos 38,84 e 42,16 s no MP4. O intervalo de 3,32 s corresponde à separação curta da atividade com a precisão de um fotograma. O filme termina antes de mostrar um ciclo completo.
+
+O [teste dos filmes](validar_filme.py) descodifica a imagem e o som, compara os primeiros 455 fotogramas com os da introdução e verifica a ordem das 14 legendas, o movimento nos planos e os dois clarões. O resultado tem 1 126 fotogramas, 45,04 s, vídeo H.264 a 1280 × 720 e 25 fps e áudio AAC estéreo a 44,1 kHz.
+
+### Refazer os filmes
+
+Usar o [ambiente Python da coleção](../ilhas/README.md#reconstruir-e-verificar) e executar nesta pasta. A locução já está incluída. A primeira linha gera apenas uma cópia para filmar.
+
+```sh
+python rodar.py Estudio-Pargo.mcworld
+python filme.py
+python filme.py ../../entregas/rodagem/farol.mp4 cortes.json
+python validar_filme.py
+```
+
+Para fazer uma nova gravação, importar a cópia **Pargo | Estúdio de filmagem**, selecionar o primeiro espaço da barra e executar `/function rodar` em sessão individual. O percurso altera esse espaço, a posição, a hora e três peças da grelha. Há 5,5 segundos de preparação e sete planos de oito segundos. Usar `/function parar` para interromper. Na terceira linha, indicar o novo vídeo e adaptar numa cópia de [cortes.json](cortes.json) os tempos em segundos e os recortes na ordem largura, altura, margem esquerda e margem superior. O teste de luz pressupõe a lanterna no centro superior do enquadramento.
