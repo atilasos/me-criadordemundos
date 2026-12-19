@@ -222,4 +222,3 @@ def preparar(nome):
     a=Missao(nome)
     dict(funchal=funchal,agua=agua,cidade=cidade,viagem=viagem,oficinas=oficinas)[nome](a)
     return a
-

@@ -51,11 +51,17 @@ class Ilha:
             leste = np.hypot((x-73)*1.12,(z+57)*.88)
             h = np.maximum((64-d)*1.42+5*a+2*b,(38-leste)*.46+1.6*a+1.2*b)
             h = np.where(d<60,h+np.minimum(14,(60-d)*.5)*np.sin(x/11),h)
-            h = np.where((x>-80)&(x<-36)&(z>=18)&(z<=60),8,h)
-            h = np.where((x>=41)&(x<82)&(z<=-36)&(z>=-65),4,h)
+            # Enseada abrigada. O engenho assenta num terraço aberto para leste.
+            dist=np.maximum(0,np.maximum.reduce((-81-x,z-61,18-z)))
+            baia=8+dist*.86+np.clip(dist/14,0,1)*(a*4+b*1.6)+np.minimum(0,-x-34)*.94
+            h=np.where(x<8,np.minimum(h,baia),h)
+            h=np.where((x>=41)&(x<82)&(z<=-36)&(z>=-65),4,h)
         elif tema=='agua':
-            h = 16-.18*x-.53*(z+6) + (np.clip((abs(z)-8)/22,0,1))*(a*6+b*1.6+c*.42)
-            h += np.maximum(0,-z-26)*.23 + np.maximum(0,abs(x)-70)*.2
+            h=17-x/6+np.maximum(0,-z-7)*.78-np.maximum(0,z)*.14
+            h-=np.maximum(0,z-24)*.46
+            h+=np.clip((abs(z)-10)/30,0,1)*(a*5+b*1.6+c*.42)
+            h+=np.maximum(0,abs(x)-70)*.27
+            h+=np.clip(1-abs(x+34)/16,0,1)*np.clip(1-abs(z+9)/24,0,1)*19
         else:
             costa = {'funchal':42, 'cidade':67, 'oficinas':92}[tema]
             d = np.maximum(np.abs(x)-55,np.maximum(-z-45,z-costa+8))
@@ -213,6 +219,15 @@ class Ilha:
                     self.p(x+i,n-h-1,z+k*a-1-out,b)
             self.laje(x+1,z+k*a,x+2*a,z+k*a,n+1,'red_wool')
         self.p(x+3*a,4,z,LUZ)
+        if escala==2:
+            for j in (z+12,z+13,z+14,z+15):
+                self.laje(x-7,j,x+7,j,3,'dark_oak_planks')
+            for i,j in [(-6,8),(-5,8),(-6,9),(5,-9),(6,-9),(-5,-12)]:
+                self.p(x+i,3,z+j,'oak_planks')
+                self.p(x+i,4,z+j,'dark_oak_planks')
+            for i in (-6,6):
+                self.caixa(x+i,4,z+14,x+i,6,z+14,CERCA)
+                self.p(x+i,7,z+14,LUZ)
 
     def banca(self,x,y,z,cor,produto):
         for i in (x-4,x+4):
@@ -225,4 +240,3 @@ class Ilha:
         for dx in (-3,-2,0,2,3):
             self.p(x+dx,y+1,z+1,produto)
         self.p(x,y+3,z,LUZ)
-

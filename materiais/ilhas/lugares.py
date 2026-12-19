@@ -80,6 +80,8 @@ def funchal():
     m=Ilha('funchal',1644)
     l,p,c=m.laje,m.p,m.caixa
     m.limpar(-57,-45,60,37,8,'cobblestone')
+    c(-58,-10,38,61,7,40,PEDRA)
+    l(-58,38,61,40,7,CHAO)
     for i in (-55,-41,-27,28,44):
         for j in (-42,-25):
             m.casa(i,8,j,11,11,BR if i%3 else 'yellow_terracotta',2)
@@ -159,6 +161,10 @@ def agua():
             p(x,y+6,-3,LUZ)
         c(x,y+9,-11,x,y+12,1,'andesite')
         l(x,-11,x,1,y+13,VERDE)
+        for j in range(2,10):
+            topo=y+13-(j-1)*2
+            c(x,y-6,j,x,topo-1,j,'andesite')
+            p(x,topo,j,VERDE)
     for x in (-40,-32):
         m.arvore(x,17-x//6+14,-7)
     for x in (-25,-12,4,24):
@@ -175,6 +181,10 @@ def agua():
         y=17-x//6
         m.limpar(x,0,x+14,21,y,VERDE)
         l(x,0,x+14,3,y-1,'packed_mud')
+        for j in range(22,31):
+            topo=y-2-(j-22)//2
+            c(x-1,y-18,j,x+15,topo-1,j,'mossy_cobblestone')
+            l(x-1,j,x+15,j,topo,VERDE)
         for z in (5,20):
             l(x,z,x+14,z,y-1,PEDRA)
         for i in range(n):
@@ -189,9 +199,10 @@ def agua():
     # Reservatório no extremo a jusante.
     m.limpar(55,-12,67,13,8,PEDRA)
     c(57,6,-10,65,7,5,AGUA)
-    l(56,-8,56,-6,8,AGUA)
+    l(56,-8,56,-6,7,AGUA)
     for x in (55,67):
         l(x,-12,x,7,8,CERCA)
+    l(55,-4,55,-2,8,AR)
     m.limpar(-24,0,-5,17,19,VERDE)
     m.casa(-22,19,5,11,10)
     m.grelha(-10,19,3,5,6)
@@ -343,10 +354,16 @@ def oficinas():
     m.grelha(-4,8,-32,8,5)
     for i in range(9):
         p(-4+i,8,-34,['blue_concrete','blue_concrete','yellow_concrete'][i%3])
+    # Escultura de uma chave e estantes na sala do conto.
+    m.aro(36,2,39,5,7,OURO)
+    l(32,4,36,4,7,OURO)
+    l(32,4,32,5,7,OURO)
     for dx in (25,42):
         for j in range(-7,8,3):
             c(dx,8,j,dx,10,j,'bookshelf')
     m.grelha(30,8,-6,8,6)
+    for i in (27,39):
+        m.poste(i,8,6)
     # Bancadas concêntricas com corredor central virado para o palco.
     m.disco(0,7,30,19,'smooth_stone')
     m.disco(0,8,25,6,TABUA)
@@ -368,4 +385,3 @@ def oficinas():
 
 
 LUGARES={f.__name__:f for f in (funchal,agua,cidade,viagem,oficinas)}
-
