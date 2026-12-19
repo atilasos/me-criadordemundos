@@ -4,6 +4,20 @@
 
 Oficina de mundos educativos em português europeu para Minecraft Education. A pesquisa parte de exemplos publicados, documentação técnica, Sebenta e Aprendizagens Essenciais.
 
+## Madeira · Cinco mundos para explorar
+
+[Galeria local com os cinco filmes](materiais/ilhas/index.html) · [Guião de utilização](materiais/ilhas/README.md) · [20 cartões para recortar](materiais/ilhas/Cartoes.pdf) · [Ensaio no Mac mini](materiais/ilhas/Validacao.md)
+
+Para uma demonstração de três minutos, começar na nascente de **A viagem da água**. Projetar o vídeo, pedir uma previsão, abrir a comporta e discutir se faz sentido dar quatro turnos de rega a cada terreno. Na pasta portátil, abrir `Comecar.html`. Cada PDF inclui uma página para o aluno e outra para o professor.
+
+| Mundo para importar | Desafio | Introdução | PDF |
+|---|---|---|---|
+| [O Funchal de outros tempos](materiais/ilhas/funchal/funchal.mcworld) | Corrigir as legendas da Sé e de São Lourenço | [25 s](materiais/ilhas/funchal/introducao.mp4) | [Arquivo](materiais/ilhas/funchal/guia.pdf) |
+| [A viagem da água](materiais/ilhas/agua/agua.mcworld) | Seguir a levada e negociar a rega de três poios | [24 s](materiais/ilhas/agua/introducao.mp4) | [Rega](materiais/ilhas/agua/guia.pdf) |
+| [A cidade matemática](materiais/ilhas/cidade/cidade.mcworld) | Conferir o troco e escolher o jardim para vedar | [25 s](materiais/ilhas/cidade/introducao.mp4) | [Piquenique](materiais/ilhas/cidade/guia.pdf) |
+| [A Madeira dos Descobrimentos](materiais/ilhas/viagem/viagem.mcworld) | Confrontar cartas e relatos da chegada às ilhas | [27 s](materiais/ilhas/viagem/introducao.mp4) | [Exposição](materiais/ilhas/viagem/guia.pdf) |
+| [A casa das oficinas](materiais/ilhas/oficinas/oficinas.mcworld) | Planear, construir ou escrever, rever e apresentar | [27 s](materiais/ilhas/oficinas/introducao.mp4) | [Plano](materiais/ilhas/oficinas/guia.pdf) |
+
 ## Ponta do Pargo 2.2 · A luz na noite
 
 **[Mundo para Minecraft Education](materiais/pargo-costa/Ponta-do-Pargo.mcworld)** · **[Vigia noturna](materiais/pargo-costa/Vigia-noturna.pdf)** · **[Guia com mapa e soluções](materiais/pargo-costa/Guia-de-visita.pdf)** · **[Caderno dos alunos](materiais/pargo-costa/Caderno-de-campo.pdf)** · **[Resultados dos testes](materiais/pargo-costa/Validacao.md)**
