@@ -17,7 +17,9 @@ Na primeira folha, cada imagem e cada código QR abrem o respetivo vídeo. Na se
 
 A [ficha da publicação](teasers.json) identifica o canal, os vídeos, os títulos, as descrições e os endereços públicos. Os caminhos dos vídeos são relativos a `materiais/`. Cada miniatura corresponde ao identificador do vídeo na ficha. Estes seis filmes estão publicados. Para alterar a descrição ou a miniatura de um deles, editar o vídeo existente no [Studio do canal](https://studio.youtube.com/channel/UC0EE10y6L_g8X1MyU_8Qwsw/videos/upload) para preservar o endereço e o código QR.
 
-Cada descrição começa com a ligação direta para o mundo e indica como o importar. A [preparação das descargas](../../ferramentas/Publicacao.md) também gera a folha A4 dos mundos. As alterações à ficha local não modificam automaticamente o canal.
+Cada descrição começa com a ligação direta para o mundo. O [YouTube requer funcionalidades avançadas](https://support.google.com/youtube/answer/13748639?hl=pt-PT) para ativar ligações externas clicáveis. Se o endereço aparecer cortado, expanda a descrição, copie a linha `github.com/atilasos/me-criadordemundos` para o navegador e escolha o título indicado na tabela. No Minecraft Education, use **Jogar → Importar**.
+
+A [preparação das descargas](../../ferramentas/Publicacao.md) também gera a folha A4 dos mundos. As alterações à ficha local não modificam automaticamente o canal.
 
 ## Recriar as miniaturas e a folha
 
