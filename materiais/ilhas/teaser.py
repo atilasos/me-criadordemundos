@@ -53,6 +53,18 @@ def recorte(fonte_video,janela,inicio,fim,n):
         assert not p.stdout.read() and p.wait()==0
 
 
+def segmento(video,cortes,k,i,n):
+    # No tanque, passar da aproximação à vista desimpedida sobre a água.
+    a,b=cortes[k][i]
+    retoma=cortes.get('retoma',{}).get(k,{}).get(str(i))
+    if retoma:
+        j,c,d=retoma
+        yield from recorte(video,cortes['janela'],a,b,j)
+        yield from recorte(video,cortes['janela'],c,d,n-j)
+    else:
+        yield from recorte(video,cortes['janela'],a,b,n)
+
+
 def imprimir(im,imagem,x,y,alpha=1.):
     mask=imagem.getchannel('A')
     if alpha<1.:
@@ -157,7 +169,7 @@ def montar(video,cortes,k):
             placa=selo(k,i,False)
             falas=[(a1,b1,cartela(txt,cor,j==4),j==4) for j,(a1,b1,txt)
                    in enumerate(banda.legendas) if a1>=inicio]
-            for j,im in enumerate(recorte(video,cortes['janela'],a,b,n)):
+            for j,im in enumerate(segmento(video,cortes,k,i,n)):
                 t=j/FPS
                 if i==0 and t<.24:
                     im=Image.blend(Image.new('RGB',(W,H),TINTA),im,t/.24)
@@ -165,7 +177,7 @@ def montar(video,cortes,k):
                 imprimir(im,placa,46-14*(1-r)**2,38,r)
                 for ent,sai,bloco,final in falas:
                     if ent<=inicio+t<sai:
-                        y=H-(201 if final else 180)
+                        y=H-(149 if final else 118)
                         imprimir(im,bloco,(W-bloco.width)//2,y)
                 if i==3 and dur-t<.58:
                     im=Image.blend(Image.new('RGB',(W,H),TINTA),im,(dur-t)/.58)

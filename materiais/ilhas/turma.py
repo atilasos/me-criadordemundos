@@ -6,7 +6,7 @@ import sys
 from PIL import Image, ImageDraw
 
 from teaser import BASE, Banda, FPS, H, W, TINTA, ACENTOS, TITULOS
-from teaser import cartela, fonte, gravar, imprimir, recorte, selo, texto
+from teaser import cartela, fonte, gravar, imprimir, recorte, segmento, selo, texto
 
 # Identificador do mundo, número de cena (a partir de zero) e número de fotogramas.
 SEQUENCIA=[
@@ -59,11 +59,11 @@ def turma(video,cortes):
             if n>100:
                 banda.frase(k,4,t+2.52,t+n/FPS-.32)
             falas=[(en,ex,cartela(txt,cor)) for en,ex,txt in banda.legendas if en>=t]
-            for j,im in enumerate(recorte(video,cortes['janela'],a,b,n)):
+            for j,im in enumerate(segmento(video,cortes,k,i,n)):
                 imprimir(im,placa,46,38)
                 for en,ex,sub in falas:
                     if en<=t+j/FPS<ex:
-                        imprimir(im,sub,(W-sub.width)//2,H-180)
+                        imprimir(im,sub,(W-sub.width)//2,H-118)
                 yield im
             cursor+=n
         fim=capa(True)
