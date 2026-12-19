@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madeira · Cinco mundos para explorar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3eb;color:#112e39;font:16px/1.45 system-ui,sans-serif}
+header{background:#102f3c;color:white;border-bottom:4px solid #e8af58}
+header div,main,footer{max-width:1260px;margin:auto;padding:22px 4%}
+header div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1,h2{font:700 clamp(28px,3vw,42px)/1.07 Georgia,serif;letter-spacing:-.03em}
+h2{font-size:clamp(25px,2.4vw,36px);margin:7px 0 12px}
+small,.nome{font-size:12px;font-weight:750;letter-spacing:.105em;text-transform:uppercase}
+header small{color:#f9cf8c}
+main{display:grid;grid-template-columns: minmax(270px,30%) 1fr;gap:clamp(18px,3vw,42px);align-items:start;padding-top:30px}
+nav{display:grid;gap:10px}
+nav a{display:grid;grid-template-columns:90px 1fr;align-items:center;padding:8px;gap:14px;background:white;border:2px solid transparent;text-decoration:none;line-height:1.28;border-radius:10px;font-weight:650;font-size:15px}
+nav a:hover{border-color:#27766c}
+nav a[aria-current]{background:#123a46;color:white}
+nav small{display:block;color:#12695f;margin-bottom:4px}
+nav a[aria-current] small{color:#f9cf8c}
+nav img{display:block;width:100%;height:68px;object-fit:cover;border-radius:5px}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid #bf581a;outline-offset:3px}
+section{min-width:0}
+article+article{margin-top:42px}
+.js article+article{margin-top:0}
+video{width:100%;aspect-ratio:16/9;display:block;background:#0d222a;border-radius:12px;margin:17px 0}
+.nome{color:#146557}
+.links{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:15px 0}
+.links a{font-size:14px;font-weight:650;border-radius:7px;padding:10px 15px;background:white;border:1px solid #cfdbd6;text-decoration:none}
+.links a:first-child{color:white;background:#096356;border-color:#096356}
+.links a:hover{text-decoration:underline}
+details{font-size:15px;margin-top:16px}
+summary{cursor:pointer;color:#115e57;font-weight:650}
+details p{margin:8px 0}
+aside{font-size:15px;padding:16px 3px}
+aside p{margin-top:10px}
+footer{border-top:1px solid #c6d4d3;font-size:13px;color:#49616a}
+@media(max-width:850px){
+ main{display:flex;flex-direction:column;align-items:stretch}
+ nav{display:flex;overflow-x:auto;padding:5px}
+ nav a{min-width:210px;grid-template-columns:63px 1fr;gap:10px;font-size:14px}
+ nav img{height:60px}
+ aside{padding:0 6px}
+ aside p{margin-top:3px}
+ aside p:nth-child(3){display:none}
+}
+</style>
+<header><div><h1>Madeira · Cinco mundos</h1><small>Minecraft Education &nbsp; / &nbsp; 4.º ano</small></div></header>
+<main>
+<div>
+<nav aria-label="Escolher o mundo">
+<a href="#funchal"><img src="funchal/capa.jpg" alt=""><span><small>01</small>O Funchal de outros tempos</span></a>
+<a href="#agua"><img src="agua/capa.jpg" alt=""><span><small>02</small>A viagem da água</span></a>
+<a href="#cidade"><img src="cidade/capa.jpg" alt=""><span><small>03</small>A cidade matemática</span></a>
+<a href="#viagem"><img src="viagem/capa.jpg" alt=""><span><small>04</small>A Madeira dos Descobrimentos</span></a>
+<a href="#oficinas"><img src="oficinas/capa.jpg" alt=""><span><small>05</small>A casa das oficinas</span></a>
+</nav>
+<aside>
+<p><strong>Como começar</strong></p>
+<p>Vê o vídeo. Abre o ficheiro do mundo com o Minecraft Education. Fala com a primeira personagem e escolhe «Começar». Volta a falar com ela para escolher o destino.</p>
+<p>Imprime a primeira página para os alunos. A segunda tem as soluções, uma demonstração de três minutos e uma proposta para a família.</p>
+<p><a href="Cartoes.pdf" target="_blank" rel="noopener"><strong>Cartões para as equipas · PDF</strong></a></p>
+</aside>
+</div>
+<section aria-label="Mundo em destaque">
+<article id="funchal">
+<p class="nome">01 &nbsp; / &nbsp; Património e tempo histórico</p>
+<h2>O Funchal de outros tempos</h2><p>Qual começou primeiro, a Sé ou a fortaleza de São Lourenço?</p>
+<video aria-label="As legendas trocadas" controls playsinline preload="none" src="funchal/introducao.mp4" poster="funchal/capa.jpg"></video>
+<p><strong>As legendas trocadas.</strong> No cais, fala com a Clara. Vai à ponte e visita os dois monumentos. Leva à Rosa duas legendas corrigidas.</p>
+<div class="links"><a href="funchal/funchal.mcworld" download>Obter mundo</a><a href="funchal/guia.pdf" target="_blank" rel="noopener">Ficha e guia · PDF</a><a href="funchal/introducao.mp4" target="_blank" rel="noopener">Vídeo · MP4</a></div>
+<details><summary>Ler a narração</summary><p>O porto do Funchal acordou com um mistério. Alguém trocou as datas nas legendas do arquivo! Atravessa a ponte. Procura o portal de pedra da Sé e segue até à fortaleza, junto ao mar. Qual destes dois edifícios começou a ser construído primeiro? Reúne duas pistas e leva a tua versão da história à arquivista.</p></details>
+</article>
+<article id="agua">
+<p class="nome">02 &nbsp; / &nbsp; Água e partilha proporcional</p>
+<h2>A viagem da água</h2><p>Como repartir doze turnos de rega por três poios?</p>
+<video aria-label="Doze turnos de rega" controls playsinline preload="none" src="agua/introducao.mp4" poster="agua/capa.jpg"></video>
+<p><strong>Doze turnos de rega.</strong> Começa com a Bia. Segue a levada, um canal que leva a água até aos poios, os terrenos em degraus na encosta.</p>
+<div class="links"><a href="agua/agua.mcworld" download>Obter mundo</a><a href="agua/guia.pdf" target="_blank" rel="noopener">Ficha e guia · PDF</a><a href="agua/introducao.mp4" target="_blank" rel="noopener">Vídeo · MP4</a></div>
+<details><summary>Ler a narração</summary><p>Ouve a água a correr. Lá em cima, entre as árvores, nasce uma levada. Mas hoje, nos poios, a terra está seca. Segue o canal até à comporta e descobre onde parou a água. Tens doze turnos de rega para dividir por três terrenos de tamanhos diferentes. Como vais fazer uma partilha justa?</p></details>
+</article>
+<article id="cidade">
+<p class="nome">03 &nbsp; / &nbsp; Dinheiro, área e perímetro</p>
+<h2>A cidade matemática</h2><p>Com dez euros, consegues preparar um piquenique para o grupo?</p>
+<video aria-label="Dez euros para o piquenique" controls playsinline preload="none" src="cidade/introducao.mp4" poster="cidade/capa.jpg"></video>
+<p><strong>Dez euros para o piquenique.</strong> Encontra a Mia. Leva duas caixas de fruta, um pão e um sumo. Depois escolhe o jardim que custa menos vedar.</p>
+<div class="links"><a href="cidade/cidade.mcworld" download>Obter mundo</a><a href="cidade/guia.pdf" target="_blank" rel="noopener">Ficha e guia · PDF</a><a href="cidade/introducao.mp4" target="_blank" rel="noopener">Vídeo · MP4</a></div>
+<details><summary>Ler a narração</summary><p>Hoje és tu quem organiza o piquenique da cidade. Tens dez euros para comprar fruta, pão e sumo. Quanto dinheiro vai sobrar? Guarda as contas, atravessa a praça e encontra os dois jardins. Têm a mesma área, mas será que precisam da mesma quantidade de vedação? Convence a equipa com uma planta desenhada por ti.</p></details>
+</article>
+<article id="viagem">
+<p class="nome">04 &nbsp; / &nbsp; Cartografia e fontes históricas</p>
+<h2>A Madeira dos Descobrimentos</h2><p>O que quer dizer descobrir uma ilha que já aparecia num mapa?</p>
+<video aria-label="Duas ilhas, várias histórias" controls playsinline preload="none" src="viagem/introducao.mp4" poster="viagem/capa.jpg"></video>
+<p><strong>Duas ilhas, várias histórias.</strong> No convés, procura a Eva e o Gil. Usa os botões para desembarcar nas duas ilhas. O engenho mostra uma época posterior.</p>
+<div class="links"><a href="viagem/viagem.mcworld" download>Obter mundo</a><a href="viagem/guia.pdf" target="_blank" rel="noopener">Ficha e guia · PDF</a><a href="viagem/introducao.mp4" target="_blank" rel="noopener">Vídeo · MP4</a></div>
+<details><summary>Ler a narração</summary><p>Do convés avistam-se duas ilhas. Uma tem uma longa praia dourada. A outra ergue-se verde, acima das nuvens. Há cartas de marear mais antigas do que as viagens que encontras nos livros. O que quer dizer descobrir uma ilha que já aparecia num mapa? Compara as fontes, desembarca e investiga como mudou a vida na Madeira.</p></details>
+</article>
+<article id="oficinas">
+<p class="nome">05 &nbsp; / &nbsp; Trabalho autónomo e cooperação</p>
+<h2>A casa das oficinas</h2><p>O que precisas de treinar e como vais mostrar o que aprendeste?</p>
+<video aria-label="O meu plano de trabalho" controls playsinline preload="none" src="oficinas/introducao.mp4" poster="oficinas/capa.jpg"></video>
+<p><strong>O meu plano de trabalho.</strong> Combina o plano com a Inês. Escolhe uma oficina, pede ajuda se precisares e leva ao anfiteatro algo que tenhas melhorado.</p>
+<div class="links"><a href="oficinas/oficinas.mcworld" download>Obter mundo</a><a href="oficinas/guia.pdf" target="_blank" rel="noopener">Ficha e guia · PDF</a><a href="oficinas/introducao.mp4" target="_blank" rel="noopener">Vídeo · MP4</a></div>
+<details><summary>Ler a narração</summary><p>A casa das oficinas abriu as portas. Antes de escolheres um caminho, pensa no que precisas de treinar. Podes construir uma ponte, descobrir uma regra nas cores ou inventar o fim de uma história. Combina com um colega a ajuda de que precisas. No fim, reúne a turma no anfiteatro. O que mudou entre a primeira ideia e a obra que vais mostrar?</p></details>
+</article>
+</section>
+</main>
+<footer>Oficina de mundos educativos &nbsp; · &nbsp; Cenários interpretativos em blocos &nbsp; · &nbsp; Locução em português europeu com ElevenLabs</footer>
+<script>
+const capitulos = Array.from(document.querySelectorAll("article"));
+const menu = document.querySelectorAll("nav a");
+function escolher(){
+  const atual = capitulos.find(item => "#" + item.id === location.hash) || capitulos[0];
+  for (const artigo of capitulos){
+    artigo.hidden = artigo !== atual;
+    if (artigo.hidden) artigo.querySelector("video").pause();
+  }
+  for(const a of menu){
+    if (a.hash === "#" + atual.id) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  }
+  document.title = atual.querySelector("h2").textContent + " · Madeira";
+}
+document.body.classList.add("js");
+for (const a of menu) a.addEventListener("click", e => {
+  if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  location.hash = a.hash;
+  escolher();
+  if (matchMedia("(max-width:850px)").matches)
+    document.querySelector("section").scrollIntoView();
+  else window.scrollTo(0,0);
+});
+addEventListener("hashchange",escolher);
+escolher();
+</script>
+</html>
