@@ -1,0 +1,36 @@
+{
+ "voz": "Beatriz",
+ "modelo": "Eleven v4",
+ "frases": [
+  "Atreves-te a entrar no túnel?",
+  "Experimenta abrir a comporta.",
+  "Espreita os poios lá em baixo.",
+  "Quando chegares ao tanque,",
+  "que acordo vais propor?"
+ ],
+ "palavras": [
+  [0, 0.48, "Atreves-te"],
+  [0.507, 0.533, "a"],
+  [0.56, 0.8, "entrar"],
+  [0.88, 0.96, "no"],
+  [1.04, 1.52, "túnel?"],
+  [1.92, 2.36, "Experimenta"],
+  [2.4, 2.64, "abrir"],
+  [2.667, 2.693, "a"],
+  [2.72, 3.6, "comporta."],
+  [3.84, 4.24, "Espreita"],
+  [4.32, 4.4, "os"],
+  [4.48, 4.8, "poios"],
+  [4.84, 4.88, "lá"],
+  [4.96, 5.04, "em"],
+  [5.12, 5.72, "baixo."],
+  [5.92, 6.08, "Quando"],
+  [6.16, 6.48, "chegares"],
+  [6.52, 6.56, "ao"],
+  [6.72, 7.28, "tanque,"],
+  [7.32, 7.36, "que"],
+  [7.48, 7.84, "acordo"],
+  [7.96, 8.08, "vais"],
+  [8.2, 8.88, "propor?"]
+ ]
+}

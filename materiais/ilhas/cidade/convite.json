@@ -1,0 +1,36 @@
+{
+ "voz": "Beatriz",
+ "modelo": "Eleven v4",
+ "frases": [
+  "Vem às compras!",
+  "Guarda os preços de cada banca.",
+  "Agora, percorre a borda do jardim.",
+  "Experimenta outra forma na grelha.",
+  "Qual vais escolher?"
+ ],
+ "palavras": [
+  [0, 0.24, "Vem"],
+  [0.28, 0.4, "às"],
+  [0.48, 1.12, "compras!"],
+  [1.44, 1.72, "Guarda"],
+  [1.76, 1.84, "os"],
+  [1.92, 2.32, "preços"],
+  [2.4, 2.48, "de"],
+  [2.56, 2.72, "cada"],
+  [2.8, 3.44, "banca."],
+  [3.68, 4.24, "Agora,"],
+  [4.36, 4.72, "percorre"],
+  [4.76, 4.8, "a"],
+  [4.88, 5.12, "borda"],
+  [5.2, 5.28, "do"],
+  [5.36, 6.16, "jardim."],
+  [6.4, 6.693, "Experimenta"],
+  [6.747, 6.96, "outra"],
+  [7.12, 7.28, "forma"],
+  [7.36, 7.44, "na"],
+  [7.48, 8.16, "grelha."],
+  [8.24, 8.32, "Qual"],
+  [8.44, 8.56, "vais"],
+  [8.6, 9.36, "escolher?"]
+ ]
+}

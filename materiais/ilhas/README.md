@@ -1,6 +1,10 @@
 # Madeira · Cinco mundos para explorar
 
-[Galeria para abrir no computador](index.html) · [Cartões para as equipas](Cartoes.pdf) · [Resultados e limites dos testes](Validacao.md)
+[Cinco mundos em 44 segundos](Cinco-mundos.mp4) · [Galeria local](index.html) · [Guia de filmagem](Rodagem.md) · [Cartões para as equipas](Cartoes.pdf) · [Resultados e limites dos testes](Validacao.md)
+
+## Para lançar o desafio
+
+Projete o [teaser da coleção](Cinco-mundos.mp4) se quiser que a turma escolha o destino. Para um só mundo, a galeria oferece **Teaser com jogo**, com a introdução completa seguida de quatro excertos em primeira pessoa, e **Só introdução**, com a pergunta inicial e o nome da personagem. A opção «Ler a narração» acompanha a escolha. Os vídeos são independentes do jogo.
 
 ## Uma primeira visita com outros professores
 
@@ -14,13 +18,13 @@ O modelo assume turnos iguais, caudal constante e a mesma necessidade em cada fi
 
 ## Escolher o percurso
 
-| Começar com | Mundo | Filme com legendas | Ficha e soluções | Cartões |
-|---|---|---|---|---|
-| Clara · cais | [O Funchal de outros tempos](funchal/funchal.mcworld) | [As legendas trocadas](funchal/introducao.mp4) | [PDF](funchal/guia.pdf) | [p. 1](Cartoes.pdf#page=1) |
-| Bia · nascente | [A viagem da água](agua/agua.mcworld) | [Doze turnos de rega](agua/introducao.mp4) | [PDF](agua/guia.pdf) | [p. 2](Cartoes.pdf#page=2) |
-| Mia · praça | [A cidade matemática](cidade/cidade.mcworld) | [Dez euros para o piquenique](cidade/introducao.mp4) | [PDF](cidade/guia.pdf) | [p. 3](Cartoes.pdf#page=3) |
-| Eva · convés | [A Madeira dos Descobrimentos](viagem/viagem.mcworld) | [Duas ilhas, várias histórias](viagem/introducao.mp4) | [PDF](viagem/guia.pdf) | [p. 4](Cartoes.pdf#page=4) |
-| Inês · mesa central | [A casa das oficinas](oficinas/oficinas.mcworld) | [O meu plano de trabalho](oficinas/introducao.mp4) | [PDF](oficinas/guia.pdf) | [p. 5](Cartoes.pdf#page=5) |
+| Começar com | Mundo | Introdução | Teaser | Ficha e soluções | Cartões |
+|---|---|---|---|---|---|
+| Clara · cais | [O Funchal de outros tempos](funchal/funchal.mcworld) | [As legendas trocadas](funchal/introducao.mp4) | [41 s](funchal/teaser.mp4) | [PDF](funchal/guia.pdf) | [p. 1](Cartoes.pdf#page=1) |
+| Bia · nascente | [A viagem da água](agua/agua.mcworld) | [Doze turnos de rega](agua/introducao.mp4) | [40 s](agua/teaser.mp4) | [PDF](agua/guia.pdf) | [p. 2](Cartoes.pdf#page=2) |
+| Mia · praça | [A cidade matemática](cidade/cidade.mcworld) | [Dez euros para o piquenique](cidade/introducao.mp4) | [41 s](cidade/teaser.mp4) | [PDF](cidade/guia.pdf) | [p. 3](Cartoes.pdf#page=3) |
+| Eva · convés | [A Madeira dos Descobrimentos](viagem/viagem.mcworld) | [Duas ilhas, várias histórias](viagem/introducao.mp4) | [43 s](viagem/teaser.mp4) | [PDF](viagem/guia.pdf) | [p. 4](Cartoes.pdf#page=4) |
+| Inês · mesa central | [A casa das oficinas](oficinas/oficinas.mcworld) | [O meu plano de trabalho](oficinas/introducao.mp4) | [43 s](oficinas/teaser.mp4) | [PDF](oficinas/guia.pdf) | [p. 5](Cartoes.pdf#page=5) |
 
 **No Mac mini**, os cinco mundos já estão na biblioteca do Minecraft Education. A pasta `Madeira-Cinco-Mundos` em Descargas contém a galeria `Comecar.html`, os vídeos, os PDF e os originais para importar noutro equipamento. Abrir o filme na galeria antes de iniciar a atividade. O botão **Começar** apresenta um título curto dentro do jogo. O MP4 é independente e pode ser projetado enquanto o mundo carrega.
 
@@ -66,6 +70,8 @@ python3.11 -m venv .venv
 python -m pip install -r requirements.txt
 python -B testar.py
 python -B validar_filmes.py
+python -B validar_estudio.py Estudio.mcworld
+python -B validar_teasers.py
 python -B fichas.py
 python -B cartoes.py
 mkdir -p ../../entregas

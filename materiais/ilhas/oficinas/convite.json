@@ -1,0 +1,40 @@
+{
+ "voz": "Beatriz",
+ "modelo": "Eleven v4",
+ "frases": [
+  "Que caminho vais escolher?",
+  "Lança os primeiros blocos da ponte.",
+  "Ou inventa uma história para esta chave.",
+  "O palco é teu.",
+  "O que vais mostrar à turma?"
+ ],
+ "palavras": [
+  [0, 0.16, "Que"],
+  [0.2, 0.48, "caminho"],
+  [0.6, 0.72, "vais"],
+  [0.76, 1.52, "escolher?"],
+  [1.76, 2.08, "Lança"],
+  [2.16, 2.24, "os"],
+  [2.4, 2.72, "primeiros"],
+  [2.8, 3.12, "blocos"],
+  [3.2, 3.28, "da"],
+  [3.32, 3.96, "ponte."],
+  [4.16, 4.4, "Ou"],
+  [4.56, 4.96, "inventa"],
+  [5, 5.04, "uma"],
+  [5.12, 5.52, "história"],
+  [5.6, 5.68, "para"],
+  [5.8, 5.92, "esta"],
+  [6, 6.56, "chave."],
+  [6.72, 6.8, "O"],
+  [6.88, 7.12, "palco"],
+  [7.2, 7.28, "é"],
+  [7.36, 7.76, "teu."],
+  [7.92, 8, "O"],
+  [8.08, 8.12, "que"],
+  [8.16, 8.32, "vais"],
+  [8.4, 8.72, "mostrar"],
+  [8.76, 8.8, "à"],
+  [8.88, 9.6, "turma?"]
+ ]
+}
