@@ -47,12 +47,13 @@ def preparar():
         raise ValueError('A coleção deve ter seis mundos distintos.')
     SAIDA.mkdir(parents=True, exist_ok=True)
     folha = SAIDA / 'Madeira-Mundos.pdf'
+    folha_videos = SAIDA / 'Madeira-YouTube.pdf'
     pacote = SAIDA / 'Madeira-em-blocos.zip'
     ficheiros = {
         'LICENSE': RAIZ / 'LICENSE',
         'CREDITOS.md': RAIZ / 'CREDITOS.md',
         folha.name: folha,
-        'Madeira-YouTube.pdf': YOUTUBE / 'Madeira-YouTube.pdf',
+        folha_videos.name: folha_videos,
         'Fichas/Cartoes.pdf': MATERIAIS / 'ilhas' / 'Cartoes.pdf',
         'Fichas/Farol-Caderno-de-campo.pdf': FAROL / 'Caderno-de-campo.pdf',
         'Fichas/Farol-Vigia-noturna.pdf': FAROL / 'Vigia-noturna.pdf',
@@ -60,7 +61,7 @@ def preparar():
     }
     for imagem in ('clarao', 'eclipse', 'barco', 'costa', 'farol', 'percurso', 'oficina'):
         ficheiros[f'Vigia/{imagem}.jpg'] = FAROL / f'{imagem}.jpg'
-    descargas = [pacote, folha]
+    descargas = [pacote, folha, folha_videos]
     pagina = (RAIZ / 'README.md').read_text()
     for v in videos:
         tema = v['id']
@@ -82,6 +83,7 @@ def preparar():
         ficheiros[f'Fichas/{destino.stem}.pdf'] = fonte.with_name(guia)
 
     cartaz(folha, mundos=True)
+    cartaz(folha_videos)
     with ZipFile(pacote, 'w') as arquivo:
         # Datas fixas para que a mesma coleção dê a mesma soma de verificação.
         arquivo.writestr(ZipInfo('Comecar.txt'), INSTRUCOES)
@@ -92,7 +94,7 @@ def preparar():
             raise ValueError('Erro de leitura do pacote final.')
     somas = ''.join(f'{sha256(f.read_bytes()).hexdigest()}  {f.name}\n' for f in descargas)
     (SAIDA / 'SHA256SUMS.txt').write_text(somas)
-    print(f'{len(videos)} mundos, folha A4, ZIP e somas SHA-256 em {SAIDA}')
+    print(f'{len(videos)} mundos, duas folhas A4, ZIP e somas SHA-256 em {SAIDA}')
 
 
 if __name__ == '__main__':
