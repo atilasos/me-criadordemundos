@@ -37,9 +37,23 @@ def descodificar(data,y):
         nome=str(tag['name']).removeprefix('minecraft:')
         assert tag['version'].py_int==18168865
         if nome=='water':
-            assert tag['states']['liquid_depth'].py_int==0
-        if nome.endswith('_leaves'):
+            nivel=tag['states']['liquid_depth'].py_int
+            assert 0<=nivel<=15
+            if nivel:
+                nome+='@'+str(nivel)
+        if nome=='lantern' and tag['states']['hanging'].py_int:
+            nome+='@suspensa'
+        if nome.endswith('_leaves') or nome=='azalea_leaves_flowered':
             assert tag['states']['persistent_bit'].py_int==1
+        if nome.endswith('_stairs'):
+            assert tag['states']['upside_down_bit'].py_int==0
+            nome+='@'+('E','O','S','N')[tag['states']['weirdo_direction'].py_int]
+        if nome.endswith('standing_sign'):
+            direcao=tag['states']['ground_sign_direction'].py_int
+            assert direcao%4==0
+            nome+='@'+('S','O','N','E')[direcao//4]
+        if nome=='iron_chain':
+            nome+='@'+str(tag['states']['pillar_axis'])
         mapa.append(BLOCOS.index(nome))
     return np.array(mapa,dtype='u1')[ids.ravel()[:4096]].reshape(16,16,16),bits
 

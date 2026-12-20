@@ -2,11 +2,21 @@
 
 # Madeira em blocos
 
-Seis mundos gratuitos para explorar a Madeira no **Minecraft Education**, em português europeu. As atividades foram pensadas para o 1.º ciclo, com propostas para o 4.º ano, a pares ou em família. Reserve 45 a 50 minutos por aventura.
+Mundos gratuitos para explorar a Madeira no **Minecraft Education**, em português europeu. As atividades foram pensadas para o 1.º ciclo, com propostas para o 4.º ano, a pares ou em família.
 
 **[Descarregar os seis mundos e as fichas (ZIP)](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.1/Madeira-em-blocos.zip)** · [Folha A4 para descarregar os mundos por QR](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.1/Madeira-Mundos.pdf) · [Folha A4 para ver os vídeos por QR](https://github.com/atilasos/me-criadordemundos/releases/download/v1.0.1/Madeira-YouTube.pdf)
 
-## Escolha um mundo
+## Nova visita ao Monte · Colégio Infante Dom Henrique
+
+[Descarregar o mundo do Monte](materiais/monte/Monte-Colegio-Infante-Dom-Henrique.mcworld) · [Mapa e caderno de visita](materiais/monte/Guia-do-Monte.pdf) · [Introdução ao Monte · 38 s](materiais/monte/Introducao-ao-Monte.mp4) · [Passeio em vídeo · 48 s](materiais/monte/Passeio-pelo-Monte.mp4)
+
+Comece no jardim do colégio e fale com a Lia. Há seis carimbos para descobrir entre o colégio, a Igreja do Monte, o jardim municipal, o Largo da Fonte, o Monte Palace e as Babosas. No caminho, entre na antiga estação do comboio e veja a encosta da cabina do teleférico.
+
+Esta edição está disponível em separado do ZIP dos seis mundos. Os [testes do Monte](materiais/monte/Modelo.md#verificações) abrangeram o ficheiro, os percursos e os comandos. Falta confirmar a importação no cliente do jogo. [Visita, pistas e soluções](materiais/monte/README.md)
+
+## Os seis mundos da coleção publicada
+
+Reserve 45 a 50 minutos por aventura.
 
 | Descarregar para jogar | Desafio | Canal escolar | Guia em PDF |
 |---|---|---|---|
@@ -19,9 +29,9 @@ Seis mundos gratuitos para explorar a Madeira no **Minecraft Education**, em por
 
 ## Como jogar
 
-1. Descarregue o ficheiro `.mcworld` na primeira coluna. Se preferir a coleção completa, extraia primeiro o ZIP e procure a pasta **Mundos**. Mantenha cada `.mcworld` intacto.
+1. Descarregue o ficheiro `.mcworld` do Monte ou escolha um dos mundos da tabela. Se preferir o ZIP, extraia-o primeiro e procure a pasta **Mundos**. Mantenha cada `.mcworld` intacto.
 2. Abra o **Minecraft Education**, entre com a sua conta e escolha **Jogar → Importar**. Selecione o ficheiro e abra o mundo na biblioteca. As personagens e os comportamentos já estão incluídos. [Ajuda sobre a importação](https://edusupport.minecraft.net/hc/en-us/articles/360047555391-Import-Export-and-Manage-Worlds).
-3. Fale com a personagem à chegada e escolha **Começar**. Guarde o ficheiro original para criar uma cópia nova para cada grupo. Estes mundos foram ensaiados no Minecraft Education 1.26.33 para macOS. O jogo e a conta são necessários à parte.
+3. Fale com a personagem à chegada e escolha **Começar**. Guarde o ficheiro original para criar uma cópia nova para cada grupo. Os seis mundos da tabela foram ensaiados no Minecraft Education 1.26.33 para macOS. O jogo e a conta são necessários à parte.
 
 ## Para a sala de aula
 
@@ -39,7 +49,7 @@ A Lia chama a turma para uma vigia. Aos 18 segundos do [teaser](https://youtu.be
 
 ## Partilhar e adaptar
 
-Os conteúdos educativos originais de **Igor Almeida** estão sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt). Dê crédito, indique o que alterou e partilhe as adaptações nas mesmas condições. Consulte os [créditos, o exemplo de atribuição e as exclusões](CREDITOS.md) e o [texto da licença](LICENSE). O relevo do Farol adapta o MDT da Madeira, da DROTe, sob CC BY 4.0.
+Os conteúdos educativos originais de **Igor Almeida** estão sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt). Dê crédito, indique o que alterou e partilhe as adaptações nas mesmas condições. Consulte os [créditos, o exemplo de atribuição e as exclusões](CREDITOS.md) e o [texto da licença](LICENSE). O relevo do Monte e o do Farol adaptam o MDT da Madeira, da DROTe, sob CC BY 4.0.
 
 Este projeto é independente. Não é um produto oficial do Minecraft. Não foi aprovado pela Mojang ou pela Microsoft nem está associado a estas empresas.
 

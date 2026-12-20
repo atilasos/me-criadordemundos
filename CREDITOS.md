@@ -12,7 +12,13 @@ Para uma ficha adaptada, substitua o título e a última frase pelo que se aplic
 
 > «A viagem da água», de Igor Almeida, da coleção [Madeira em blocos](https://github.com/atilasos/me-criadordemundos), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Adaptámos o problema da rega para dois terrenos.
 
-Se usar a maquete do Farol, mantenha também os créditos geográficos e indique as alterações que fizer ao terreno.
+Se usar a maquete do Farol ou a do Monte, mantenha também os créditos geográficos e indique as alterações que fizer ao terreno.
+
+## O Monte
+
+- **Relevo.** Região Autónoma da Madeira, Direção Regional do Ordenamento do Território (DROTe), [Modelo Digital do Terreno do Arquipélago da Madeira](https://snig.dgterritorio.gov.pt/rndg/srv/api/records/abba9a83-cb1c-4d2c-ad1d-ccb592247754/formatters/xml), recurso de 2 m, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). Recortámos a encosta, interpolámos a grelha, comprimimos os desníveis e modelámos patamares e caminhos.
+- **Ocupação do solo.** Mesma entidade, [Ortofotomapas da Região Autónoma da Madeira de 2023](https://snig.dgterritorio.gov.pt/rndg/srv/api/records/08c3bd64-ccd2-4bde-a8b2-b915bff64dd9/formatters/xml). Localizámos os edifícios e estimámos as manchas de coberto vegetal e de pavimento.
+- A [nota sobre o Monte](materiais/monte/Modelo.md) reúne as fontes históricas, as referências visuais e os limites da representação. As vistas foram calculadas a partir dos blocos. A música e os efeitos foram sintetizados para a maquete. A introdução usa a voz Beatriz da ElevenLabs em português europeu. A abertura curta e o passeio são instrumentais.
 
 ## Ponta do Pargo
 
