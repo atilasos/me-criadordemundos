@@ -41,6 +41,7 @@ class Edicao:
     comandos: dict
     icone: Path
     tick: tuple = ()
+    rotacoes: tuple = ()
 
 
 def farol():
@@ -64,20 +65,36 @@ def serializar(tag):
 
 def estado(nome):
     props = n.CompoundTag()
+    # O sufixo é local ao desenho. No mundo só se gravam estados nativos.
+    nome, _, lado = nome.partition('@')
+    if nome.endswith('_stairs'):
+        props['upside_down_bit'] = n.ByteTag(0)
+        props['weirdo_direction'] = n.IntTag(('E','O','S','N').index(lado))
+    elif nome.endswith('standing_sign'):
+        props['ground_sign_direction'] = n.IntTag(4*('S','O','N','E').index(lado))
+    elif nome == 'iron_chain':
+        if lado not in ('x','y','z'):
+            raise ValueError((nome,lado))
+        props['pillar_axis'] = n.StringTag(lado)
+    elif nome == 'water':
+        nivel = int(lado or 0)
+        if not 0 <= nivel <= 15:
+            raise ValueError(nivel)
+        props['liquid_depth'] = n.IntTag(nivel)
+    elif nome == 'lantern':
+        props['hanging'] = n.ByteTag(('', 'suspensa').index(lado))
+    elif lado:
+        raise ValueError((nome, lado))
     if nome in ('basalt','polished_basalt','deepslate','smooth_quartz',
-                'quartz_block','chiseled_quartz_block') or nome.endswith('_log'):
+                'quartz_block','chiseled_quartz_block','quartz_pillar','bamboo_block') or nome.endswith('_log'):
         props['pillar_axis'] = n.StringTag('y')
     if nome.endswith('_slab'):
         props['minecraft:vertical_half'] = n.StringTag('bottom')
-    if nome.endswith('_leaves'):
+    if nome.endswith('_leaves') or nome=='azalea_leaves_flowered':
         props['persistent_bit'] = n.ByteTag(1)
         props['update_bit'] = n.ByteTag(0)
-    if nome == 'water':
-        props['liquid_depth'] = n.IntTag(0)
     if nome == 'bedrock':
         props['infiniburn_bit'] = n.ByteTag(0)
-    if nome == 'lantern':
-        props['hanging'] = n.ByteTag(0)
     if nome == 'border_block':
         for lado in ['west','east','north','south']:
             props['wall_connection_type_'+lado] = n.StringTag('none')
@@ -145,15 +162,37 @@ def terreno(db,m):
         db.putBatch(lote)
 
 
+def placas(db, textos):
+    """Concatenar as entidades de bloco de cada chunk na chave BlockEntity."""
+    def face(texto):
+        return n.CompoundTag({'Text':n.StringTag(texto), 'SignTextColor':n.IntTag(-16777216),
+                              'IgnoreLighting':n.ByteTag(0), 'PersistFormatting':n.ByteTag(1),
+                              'TextOwner':n.StringTag('')})
+    lote = {}
+    for (x,y,z), (frente,verso) in textos.items():
+        placa = n.CompoundTag({'id':n.StringTag('Sign'), 'x':n.IntTag(x), 'y':n.IntTag(y),
+                               'z':n.IntTag(z), 'isMovable':n.ByteTag(0), 'IsWaxed':n.ByteTag(1),
+                               'FrontText':face(frente), 'BackText':face(verso)})
+        chave = struct.pack('<ii',x//16,z//16)+b'1'
+        lote[chave] = lote.get(chave,b'')+serializar(placa)
+    if lote:
+        db.putBatch(lote)
+
+
 def personagens(modelo,db,ed):
     cenas = []
+    origens = ('Lia','Rui','Eva','Lia','Lia')
+    variantes = (0,3,6,8,2,4,5,7,1,9)
+    if ed.rotacoes and len(ed.rotacoes)!=len(ed.locais):
+        raise ValueError('Indique uma rotação para cada personagem.')
     for i,(nome,(x,y,z)) in enumerate(ed.locais.items()):
-        ator = carregar(modelo.read('npc/'+('Lia','Rui','Eva','Lia','Lia')[i]+'.nbt'))
+        ator = carregar(modelo.read('npc/'+origens[i%len(origens)]+'.nbt'))
         chave = struct.pack('>II',1,16+i)
         ator['UniqueID'] = n.LongTag(-(2**32)+16+i)
         ator['internalComponents']['EntityStorageKeyComponent']['StorageKey'] = n.StringTag(chave.decode())
         ator['Pos'] = n.ListTag([n.FloatTag(t) for t in (x+.5,y,z+.5)])
-        ator['Rotation'] = n.ListTag([n.FloatTag(180 if i!=2 else -90),n.FloatTag(0)])
+        yaw = ed.rotacoes[i] if ed.rotacoes else (180 if i!=2 else -90)
+        ator['Rotation'] = n.ListTag([n.FloatTag(yaw),n.FloatTag(0)])
         cargo, texto, botoes = ed.falas[nome]
         nome_longo = nome+' | '+cargo
         tag = ed.etiquetas[i]
@@ -161,7 +200,7 @@ def personagens(modelo,db,ed):
         ator['RawtextName'] = n.StringTag(nome_longo)
         ator['Tags'] = n.ListTag([n.StringTag(tag)])
         ator['InterativeText'] = n.StringTag(texto)
-        ator['Variant'] = n.IntTag([0,3,6,8,2][i])
+        ator['Variant'] = n.IntTag(variantes[i%len(variantes)])
         acoes = []
         for bt,cmd in botoes:
             acoes.append(dict(button_name=bt,mode=0,type=1,text='\n'.join(cmd)+'\n',
@@ -232,6 +271,7 @@ def gerar(m,ed=None):
             db.put(k.encode(),data)
         cenas = personagens(modelo,db,ed)
         terreno(db,m)
+        placas(db,getattr(m,'placas',{}))
         db.compact()
         db.close()
         with ZipFile(ed.ficheiro,'w',ZIP_DEFLATED,compresslevel=7) as z:
